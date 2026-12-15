@@ -8,6 +8,41 @@ all changes were authored by Dinuka Perera and merged by Jeremy Perera.
 
 ---
 
+## 2026-12-15 - Christmas Advent Wreath Welcome Overlay (Dinuka Perera)
+
+_Not yet committed. Working tree changes._
+
+### Added
+
+- **`ChristmasGreeting` overlay component** (`src/components/ChristmasGreeting.tsx`): a full-screen
+  Christmas greeting built on the same pattern as the 2026-08-23 `FeastGreeting`. It shows an Advent
+  wreath drawn entirely in SVG: procedurally generated pine sprigs (seeded, so identical on every
+  visit), pine cones, red berries, three purple candles, one rose candle and a white Christ candle
+  on a gold holder in the centre
+- **Candle lighting sequence**: Hope (1.6s), Peace (2.6s), Joy (3.6s, rose) and Love (4.6s) light in
+  turn, then the Christ candle (5.8s). Each flame starts with an ignition spark, grows from the wick,
+  then flickers and sways on its own loop length so no two flames move together. A light halo
+  (`mix-blend-mode: screen`) spills over the greenery, and an ambient glow behind the wreath steps
+  up with each lit candle
+- **Wording**: "Our Lady of the Assumption Parish" eyebrow, a "Hope · Peace · Joy · Love · Christ"
+  row whose words light in each candle's colour as it is lit, then "Wishing you a Blessed Christmas"
+  and Isaiah 9:2 ("The people who walked in darkness have seen a great light.")
+- **Timing and dismissal**: on screen for 9.4 seconds plus a 0.6 second fade out, 10 seconds in total.
+  Shown once per browser session via a `christmasGreetingSeen` `sessionStorage` flag; click, tap or
+  Escape closes it early, and page scrolling is locked while it is open. With
+  `prefers-reduced-motion` the flame flicker, halo pulse and star twinkle are turned off
+- **Christmas greeting on the home page** (`src/app/page.tsx`): `<ChristmasGreeting />` is rendered
+  above the hero section
+- **Date-based candle schedule** (`src/lib/christmasSchedule.ts`): the number of lit candles follows
+  the liturgical calendar, in Sri Lanka time (UTC+05:30) whatever the visitor's time zone. Until
+  19 December 2026 at 6pm three candles light (Hope, Peace, Joy); from then the fourth (Love); from
+  25 December the Christ candle as well. From 6 January 2027 the overlay is no longer shown at all,
+  so it does not need to be removed by hand to stop it appearing. Unlit candles keep a bare wick,
+  their words in the "Hope · Peace · Joy · Love · Christ" row stay dim, and the greeting and verse
+  fade in after the last lit candle rather than at a fixed time
+
+---
+
 ## 2026-11-10 - Church Feast Holy Mass 2026 Album (Dinuka Perera)
 
 _Not yet committed. Working tree changes._
