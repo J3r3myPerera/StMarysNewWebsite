@@ -4,6 +4,7 @@ A modern, responsive website for St. Mary's Church Maharagama built with Next.js
 
 ## Features
 
+- **Christmas Welcome Overlay**: A 10 second Advent wreath animation on the home page - the candles light one by one, each flame flickering and swaying like a real candle, followed by a "Wishing you a Blessed Christmas" greeting. How many candles are lit follows the Advent calendar, and the overlay stops showing on 6 January
 - **Scroll-Aware Navigation**: Transparent nav overlaying the hero on the home page, becoming a frosted-glass white bar on scroll; animated active-link underline indicator
 - **Full-Screen Hero**: Immersive church background image with multi-layer gradient overlay, amber eyebrow label, two CTAs, and a bouncing scroll indicator
 - **Two-Column Layout**: Church history and feature cards side by side with hover lift effects
@@ -31,6 +32,7 @@ A modern, responsive website for St. Mary's Church Maharagama built with Next.js
 ## Pages & Sections
 
 1. **Home Page**:
+   - Christmas Welcome Overlay: Full-screen Advent wreath animation shown once per browser session on first arrival. The candles light in turn (three until 19 December 6pm, four until Christmas Day, then all five including the Christ candle), and the greeting and Isaiah 9:2 verse fade in. Not shown from 6 January 2027. It fades away after 10 seconds (click, tap or Escape closes it early)
    - Hero Section: Full-screen church photo with layered gradient overlay, amber "Our Lady of the Assumption Parish" eyebrow, two CTA buttons (View Mass Schedules / About the Church), and scroll indicator
    - Church History: Church history excerpt with animated feature cards (Worship, Invitation, Education)
    - Parish Priest Message: Glassmorphism dark-blue card with decorative quote mark and priest photo side-by-side
@@ -116,6 +118,8 @@ The website uses a deep navy/blue primary palette (`blue-800` to `blue-950`) wit
 - **Events Gallery Page**: `src/app/events/page.tsx`
 - **Navigation**: `src/components/Navigation.tsx`
 - **Footer**: `src/components/Footer.tsx`
+- **Christmas Welcome Overlay**: `src/components/ChristmasGreeting.tsx`; the wording, candle order and animation timings all live at the top of this file
+- **Christmas Candle Schedule**: `src/lib/christmasSchedule.ts`; the dates the fourth candle and the Christ candle are lit, and the date the overlay stops showing (Sri Lanka time)
 - **Shared Nav Links**: `src/lib/nav.ts`, single source of truth for navigation items used by both the nav bar and footer
 - **Global Styles**: `src/app/globals.css`
 - **Images**: Static assets in `public/`
@@ -142,6 +146,7 @@ To add a new event to the gallery:
 - **Church Zones**: 16 parish zones (Church Garden, Highlevel Road, Temple Road, Dambahena, Pamunuwa, Janatha Mawatha, Pathiragoda, Navinna, Wattegedera, Alhena, Ambagahapura I & II, Ambillawatta, Godigamuwa, Arawwala I & II)
 - **Mass Schedules**: Weekday, weekend (with language), special services, and important info
 - **Contact**: Phone, address, office hours, Facebook, YouTube, and Google Maps
+- **Christmas Greeting**: Advent wreath welcome overlay on the home page with "Wishing you a Blessed Christmas" and Isaiah 9:2
 - **Events Gallery**: 25 Years Jubilee Celebration of Fr Sanjeewa (77 photos), Church Feast 2026 - Procession (61 photos), Church Feast Holy Mass 2026 (67 photos), Church Feast Vespers 2026 (86 photos), May Feast Procession 2026 (127 photos), May Feast Mass 2026 (71 photos), Good Friday 2026 (35 photos), Holy Saturday 2026 (84 photos)
 
 ## Deployment
@@ -163,6 +168,13 @@ For questions about the website or church information:
 ## Recent Updates
 
 A full, dated history of every change is kept in [CHANGELOG.md](./CHANGELOG.md).
+
+### December 2026: Christmas Advent Wreath Welcome Overlay
+- **Advent wreath animation** added to the home page (`src/components/ChristmasGreeting.tsx`): a full-screen night-sky scene with a pine wreath, pine cones and berries, drawn entirely in SVG (no image files)
+- **Candles light in Advent order**: Hope (purple), Peace (purple), Joy (rose), Love (purple), then the white Christ candle in the centre. Each flame catches with a spark, then flickers and sways continuously, and the wreath glows warmer with every candle
+- **Follows the calendar** (`src/lib/christmasSchedule.ts`, Sri Lanka time): three candles until 19 December 6pm, four until Christmas Day, all five from 25 December, and the overlay stops showing from 6 January 2027
+- **Wording**: "Hope · Peace · Joy · Love · Christ" lights up word by word with the candles, followed by "Wishing you a Blessed Christmas" and Isaiah 9:2
+- **10 seconds in total**, then it fades away. Shown once per browser session (`sessionStorage`); click, tap or Escape dismisses it early. Visitors with reduced motion turned on see the same scene without the continuous flicker
 
 ### November 2026: Church Feast Holy Mass 2026 Album
 - **Church Feast Holy Mass 2026** album: 67 photos from the August 2026 feast Mass added to the Events Gallery, listed between the Church Feast Procession 2026 and Church Feast Vespers 2026 albums
