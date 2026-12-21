@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Images, ChevronDown, ChevronUp, X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Images, ChevronDown, ChevronUp, X, ChevronLeft, ChevronRight, Play, Video } from 'lucide-react';
 
 type EventAlbum = {
   folder: string;
@@ -11,10 +11,22 @@ type EventAlbum = {
   date: string;
   cover: string | null;
   comingSoon?: boolean;
+  video?: string;
+  poster?: string;
   images: string[];
 };
 
 const events: EventAlbum[] = [
+  {
+    folder: 'christmasCarolService_2026',
+    title: 'Christmas Carol Service 2026',
+    date: 'December 2026',
+    cover: null,
+    comingSoon: true,
+    video: 'christmasCarolService_2026.mp4',
+    poster: 'poster.jpg',
+    images: [],
+  },
   {
     folder: 'FrSanjeewaMendisJubileeCelebration',
     title: '25 Years Jubilee Celebration of Fr Sanjeewa',
@@ -274,7 +286,27 @@ export default function EventsPage() {
               >
                 <div className="grid md:grid-cols-[280px_1fr] gap-0">
                   <div className="relative h-56 md:h-auto overflow-hidden">
-                    {event.comingSoon ? (
+                    {event.video && event.poster ? (
+                      <button
+                        onClick={() => setExpanded(eventIdx)}
+                        className="group absolute inset-0 w-full h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-600"
+                        aria-label={`Play ${event.title} video`}
+                      >
+                        <Image
+                          src={`/events/${event.folder}/${event.poster}`}
+                          alt={`${event.title} video`}
+                          fill
+                          sizes="(max-width: 768px) 100vw, 280px"
+                          className="object-cover"
+                        />
+                        <div className="absolute inset-0 bg-black/25 group-hover:bg-black/35 transition-colors" />
+                        <div className="absolute inset-0 flex items-center justify-center">
+                          <div className="w-16 h-16 rounded-full bg-white/90 group-hover:bg-white group-hover:scale-105 transition-all flex items-center justify-center shadow-lg">
+                            <Play className="w-7 h-7 text-blue-900 translate-x-0.5" fill="currentColor" />
+                          </div>
+                        </div>
+                      </button>
+                    ) : event.comingSoon ? (
                       <div className="w-full h-full min-h-[224px] bg-gradient-to-br from-blue-950 via-blue-900 to-blue-800 flex flex-col items-center justify-center gap-3">
                         <div className="w-14 h-14 rounded-full bg-white/10 flex items-center justify-center">
                           <Images className="w-7 h-7 text-white/60" />
@@ -301,21 +333,31 @@ export default function EventsPage() {
                         {event.date}
                       </p>
                       <h2 className="text-3xl font-bold text-blue-900 mb-3">{event.title}</h2>
-                      <div className="flex items-center gap-2 text-gray-500 text-sm">
-                        <Images className="w-4 h-4" />
-                        <span>{event.comingSoon ? 'Photos coming soon' : `${event.images.length} photos`}</span>
+                      <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-gray-500 text-sm">
+                        {event.video && (
+                          <span className="flex items-center gap-2">
+                            <Video className="w-4 h-4" />
+                            Video
+                          </span>
+                        )}
+                        <span className="flex items-center gap-2">
+                          <Images className="w-4 h-4" />
+                          {event.comingSoon ? 'Photos coming soon' : `${event.images.length} photos`}
+                        </span>
                       </div>
                     </div>
 
-                    {!event.comingSoon && (
+                    {(!event.comingSoon || event.video) && (
                       <button
                         onClick={() => setExpanded(expanded === eventIdx ? null : eventIdx)}
                         className="mt-6 self-start flex items-center gap-2 bg-blue-800 hover:bg-blue-900 text-white px-5 py-2.5 rounded-xl text-sm font-semibold transition-colors"
                       >
                         {expanded === eventIdx ? (
-                          <>Hide Photos <ChevronUp className="w-4 h-4" /></>
+                          <>{event.comingSoon ? 'Hide Video' : 'Hide Photos'} <ChevronUp className="w-4 h-4" /></>
+                        ) : event.comingSoon ? (
+                          <>Watch Video <Play className="w-4 h-4" /></>
                         ) : (
-                          <>View All Photos <ChevronDown className="w-4 h-4" /></>
+                          <>{event.video ? 'View Video & Photos' : 'View All Photos'} <ChevronDown className="w-4 h-4" /></>
                         )}
                       </button>
                     )}
@@ -331,6 +373,22 @@ export default function EventsPage() {
                       transition={{ duration: 0.35, ease: 'easeInOut' }}
                       className="overflow-hidden border-t border-gray-100"
                     >
+                      {event.video && (
+                        <div className="p-6 pb-0 last:pb-6">
+                          <video
+                            src={`/events/${event.folder}/${event.video}`}
+                            poster={event.poster ? `/events/${event.folder}/${event.poster}` : undefined}
+                            controls
+                            autoPlay
+                            playsInline
+                            preload="metadata"
+                            className="w-full max-w-4xl mx-auto aspect-video rounded-2xl bg-black"
+                          >
+                            Your browser does not support embedded video.
+                          </video>
+                        </div>
+                      )}
+                      {event.images.length > 0 && (
                       <div className="p-6 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2">
                         {event.images.map((img, imgIdx) => (
                           <button
@@ -349,6 +407,7 @@ export default function EventsPage() {
                           </button>
                         ))}
                       </div>
+                      )}
                     </motion.div>
                   )}
                 </AnimatePresence>

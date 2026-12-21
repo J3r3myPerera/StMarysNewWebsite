@@ -12,7 +12,7 @@ A modern, responsive website for St. Mary's Church Maharagama built with Next.js
 - **Timeline History**: Church history rendered as a visual timeline (1940 → 1981) on the About page
 - **Language Chips**: Weekend mass cards display Sinhala / English / Bilingual pill badges
 - **Church Zones Grid**: 16 parish zones displayed as numbered cards (replaced table layout)
-- **Events Gallery**: Photo gallery page with expandable album grids and a full-screen lightbox viewer with keyboard and touch/swipe navigation
+- **Events Gallery**: Photo and video gallery page with expandable album grids, inline event videos, and a full-screen lightbox viewer with keyboard and touch/swipe navigation
 - **Card-Based Contact**: Contact info, social media, and call-to-action as polished individual cards
 - **Enhanced Footer**: 4-column layout with church logo, weekend mass quick-reference, and contact details
 - **Church Logo & Favicon**: St. Mary's church logo displayed in navigation and as the browser tab favicon
@@ -53,6 +53,7 @@ A modern, responsive website for St. Mary's Church Maharagama built with Next.js
    - Community Engagement, Pastoral Care, Easy Communication highlight cards
 
 5. **Events Gallery Page** (`/events`):
+   - Christmas Carol Service 2026 listed first with its choir video (720p, plays inline); photos to follow
    - Eight event albums: 25 Years Jubilee Celebration of Fr Sanjeewa (77 photos), Church Feast 2026 - Procession (61 photos), Church Feast Holy Mass 2026 (67 photos), Church Feast Vespers 2026 (86 photos), May Feast Procession 2026 (127 photos), May Feast Mass 2026 (71 photos), Good Friday 2026 (35 photos), and Holy Saturday 2026 (84 photos)
    - Each album shows a cover photo, date, title, and photo count
    - "View All Photos" expands an inline grid (lazy-loaded thumbnails)
@@ -128,6 +129,7 @@ The website uses a deep navy/blue primary palette (`blue-800` to `blue-950`) wit
 - **Background**: `churchMaincomp.jpg`, hero section
 - **Logo & Favicon**: `logo2.png`, navigation, footer, and browser tab icon (`public/logo2.png`, `src/app/icon.png`)
 - **Priest Photo**: `priest-message.jpg`, home and about pages
+- **Event Videos**: `public/events/christmasCarolService_2026/` (video and poster image), used on the Events Gallery page. Encode videos to 720p H.264 MP4 with `-movflags +faststart` and keep each file under 50 MB
 - **Event Photos**: `public/events/FrSanjeewaMendisJubileeCelebration/`, `public/events/churchFeastProcession_2026/`, `public/events/churchFeast_2026/`, `public/events/churchFeastVespers/`, `public/events/mayFeastProcession_2026/`, `public/events/mayFeastMass_2026/`, `public/events/goodFriday_2026/`, and `public/events/holySaturday_2026/`, used on the Events Gallery page
 
 ### Adding New Events
@@ -147,7 +149,7 @@ To add a new event to the gallery:
 - **Mass Schedules**: Weekday, weekend (with language), special services, and important info
 - **Contact**: Phone, address, office hours, Facebook, YouTube, and Google Maps
 - **Christmas Greeting**: Advent wreath welcome overlay on the home page with "Wishing you a Blessed Christmas" and Isaiah 9:2
-- **Events Gallery**: 25 Years Jubilee Celebration of Fr Sanjeewa (77 photos), Church Feast 2026 - Procession (61 photos), Church Feast Holy Mass 2026 (67 photos), Church Feast Vespers 2026 (86 photos), May Feast Procession 2026 (127 photos), May Feast Mass 2026 (71 photos), Good Friday 2026 (35 photos), Holy Saturday 2026 (84 photos)
+- **Events Gallery**: Christmas Carol Service 2026 (video, photos coming soon), 25 Years Jubilee Celebration of Fr Sanjeewa (77 photos), Church Feast 2026 - Procession (61 photos), Church Feast Holy Mass 2026 (67 photos), Church Feast Vespers 2026 (86 photos), May Feast Procession 2026 (127 photos), May Feast Mass 2026 (71 photos), Good Friday 2026 (35 photos), Holy Saturday 2026 (84 photos)
 
 ## Deployment
 
@@ -168,6 +170,13 @@ For questions about the website or church information:
 ## Recent Updates
 
 A full, dated history of every change is kept in [CHANGELOG.md](./CHANGELOG.md).
+
+### December 2026: Christmas Carol Service 2026 Video
+- **Choir video** added to the Christmas Carol Service 2026 card: the 4.5 minute "United in Christmas" performance, reduced from 1080p (453 MB) to 720p (48.5 MB) with no visible loss at normal viewing size
+- Event cards can now hold a video: the poster shows a play button, "Watch Video" opens it, and it plays inline with standard controls
+
+### December 2026: Christmas Carol Service 2026 (Coming Soon)
+- **Christmas Carol Service 2026** added to the top of the Events Gallery as a "Coming Soon" card (`src/app/events/page.tsx`); photos will replace the placeholder once they are available
 
 ### December 2026: Christmas Advent Wreath Welcome Overlay
 - **Advent wreath animation** added to the home page (`src/components/ChristmasGreeting.tsx`): a full-screen night-sky scene with a pine wreath, pine cones and berries, drawn entirely in SVG (no image files)

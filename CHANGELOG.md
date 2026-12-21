@@ -8,6 +8,48 @@ all changes were authored by Dinuka Perera and merged by Jeremy Perera.
 
 ---
 
+## 2026-12-21 - Christmas Carol Service 2026 Video (Dinuka Perera)
+
+_Not yet committed. Working tree changes._
+
+### Added
+
+- **Christmas Carol Service 2026 video** (`public/events/christmasCarolService_2026/christmasCarolService_2026.mp4`):
+  the 4 min 35 s "United in Christmas" choir video, re-encoded from the 1080p original (453 MB,
+  about 13 Mbps) to 1280x720 H.264 High at 30 fps with 160 kbps AAC stereo audio. A two-pass encode
+  at about 1.24 Mbps video brings it to 48.5 MB, under GitHub's 50 MB large-file warning, and
+  `+faststart` lets playback begin before the whole file has downloaded
+- **Video poster** (`public/events/christmasCarolService_2026/poster.jpg`): a 1280x720 frame of the
+  full choir with the "United in Christmas" banner, 135 KB
+- **Video support in the Events Gallery** (`src/app/events/page.tsx`): `EventAlbum` takes optional
+  `video` and `poster` fields. An album with a video shows its poster with a play button on the card,
+  a "Video" label next to the photo count, and a "Watch Video" button; opening the card plays the
+  video inline with native controls (`playsInline`, `preload="metadata"`). The photo grid is now
+  only rendered when an album has photos, and an album with both a video and photos would show
+  "View Video & Photos"
+
+### Changed
+
+- **Christmas Carol Service 2026** card now shows the video in place of the "Coming Soon" panel. It
+  keeps `comingSoon: true`, so "Photos coming soon" still shows until its photos are added
+
+---
+
+## 2026-12-21 - Christmas Carol Service 2026 Coming Soon Album (Dinuka Perera)
+
+_Not yet committed. Working tree changes._
+
+### Added
+
+- **Christmas Carol Service 2026** placeholder album: a new entry at the top of the `events` array
+  in `src/app/events/page.tsx` (folder `christmasCarolService_2026`, date "December 2026") with
+  `comingSoon: true`, `cover: null` and no images. The gallery card shows the "Coming Soon" panel
+  and "Photos coming soon" in place of a cover and photo count, with no "View All Photos" button
+- No `public/events/` folder or `img/events/manifest.json` entry yet, as with the earlier May Feast
+  2026 placeholder. Both are added when the photos are published as a full album
+
+---
+
 ## 2026-12-15 - Christmas Advent Wreath Welcome Overlay (Dinuka Perera)
 
 _Not yet committed. Working tree changes._
