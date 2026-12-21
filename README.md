@@ -53,6 +53,7 @@ A modern, responsive website for St. Mary's Church Maharagama built with Next.js
    - Community Engagement, Pastoral Care, Easy Communication highlight cards
 
 5. **Events Gallery Page** (`/events`):
+   - Christmas Carol Service 2026 listed first as a "Coming Soon" placeholder (photos to follow)
    - Eight event albums: 25 Years Jubilee Celebration of Fr Sanjeewa (77 photos), Church Feast 2026 - Procession (61 photos), Church Feast Holy Mass 2026 (67 photos), Church Feast Vespers 2026 (86 photos), May Feast Procession 2026 (127 photos), May Feast Mass 2026 (71 photos), Good Friday 2026 (35 photos), and Holy Saturday 2026 (84 photos)
    - Each album shows a cover photo, date, title, and photo count
    - "View All Photos" expands an inline grid (lazy-loaded thumbnails)
@@ -147,7 +148,7 @@ To add a new event to the gallery:
 - **Mass Schedules**: Weekday, weekend (with language), special services, and important info
 - **Contact**: Phone, address, office hours, Facebook, YouTube, and Google Maps
 - **Christmas Greeting**: Advent wreath welcome overlay on the home page with "Wishing you a Blessed Christmas" and Isaiah 9:2
-- **Events Gallery**: 25 Years Jubilee Celebration of Fr Sanjeewa (77 photos), Church Feast 2026 - Procession (61 photos), Church Feast Holy Mass 2026 (67 photos), Church Feast Vespers 2026 (86 photos), May Feast Procession 2026 (127 photos), May Feast Mass 2026 (71 photos), Good Friday 2026 (35 photos), Holy Saturday 2026 (84 photos)
+- **Events Gallery**: Christmas Carol Service 2026 (coming soon), 25 Years Jubilee Celebration of Fr Sanjeewa (77 photos), Church Feast 2026 - Procession (61 photos), Church Feast Holy Mass 2026 (67 photos), Church Feast Vespers 2026 (86 photos), May Feast Procession 2026 (127 photos), May Feast Mass 2026 (71 photos), Good Friday 2026 (35 photos), Holy Saturday 2026 (84 photos)
 
 ## Deployment
 
@@ -168,6 +169,9 @@ For questions about the website or church information:
 ## Recent Updates
 
 A full, dated history of every change is kept in [CHANGELOG.md](./CHANGELOG.md).
+
+### December 2026: Christmas Carol Service 2026 (Coming Soon)
+- **Christmas Carol Service 2026** added to the top of the Events Gallery as a "Coming Soon" card (`src/app/events/page.tsx`); photos will replace the placeholder once they are available
 
 ### December 2026: Christmas Advent Wreath Welcome Overlay
 - **Advent wreath animation** added to the home page (`src/components/ChristmasGreeting.tsx`): a full-screen night-sky scene with a pine wreath, pine cones and berries, drawn entirely in SVG (no image files)

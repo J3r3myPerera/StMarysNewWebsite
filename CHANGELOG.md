@@ -8,6 +8,21 @@ all changes were authored by Dinuka Perera and merged by Jeremy Perera.
 
 ---
 
+## 2026-12-21 - Christmas Carol Service 2026 Coming Soon Album (Dinuka Perera)
+
+_Not yet committed. Working tree changes._
+
+### Added
+
+- **Christmas Carol Service 2026** placeholder album: a new entry at the top of the `events` array
+  in `src/app/events/page.tsx` (folder `christmasCarolService_2026`, date "December 2026") with
+  `comingSoon: true`, `cover: null` and no images. The gallery card shows the "Coming Soon" panel
+  and "Photos coming soon" in place of a cover and photo count, with no "View All Photos" button
+- No `public/events/` folder or `img/events/manifest.json` entry yet, as with the earlier May Feast
+  2026 placeholder. Both are added when the photos are published as a full album
+
+---
+
 ## 2026-12-15 - Christmas Advent Wreath Welcome Overlay (Dinuka Perera)
 
 _Not yet committed. Working tree changes._

@@ -16,6 +16,14 @@ type EventAlbum = {
 
 const events: EventAlbum[] = [
   {
+    folder: 'christmasCarolService_2026',
+    title: 'Christmas Carol Service 2026',
+    date: 'December 2026',
+    cover: null,
+    comingSoon: true,
+    images: [],
+  },
+  {
     folder: 'FrSanjeewaMendisJubileeCelebration',
     title: '25 Years Jubilee Celebration of Fr Sanjeewa',
     date: 'October 2026',
