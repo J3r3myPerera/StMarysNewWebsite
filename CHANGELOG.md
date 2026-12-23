@@ -8,6 +8,30 @@ all changes were authored by Dinuka Perera and merged by Jeremy Perera.
 
 ---
 
+## 2026-12-23 - Church History Timeline Extended to 2006 (Dinuka Perera)
+
+_Not yet committed. Working tree changes._
+
+### Added
+
+- **Seven timeline entries** on the Church History page (`src/app/about/page.tsx`): 1956 (Fr. Don
+  Sylvester), 1958 (beginnings of St. Mary's School), 1974 (arrival of Fr. Francis Fernando), 1996
+  (Maharagama declared a Parish), 2002 (Fr. Claude Nonis), 2004 (St. Anthony's Church,
+  Boralasgamuwa) and 2006 (Silver Jubilee)
+- **Source credit** below the timeline: "25 Gracious Years of Spiritual Accomplishments" by
+  Mr. Norbert Manatunga, dated 3 August 2006, from which the new content was taken
+- **Home page excerpt** (`src/app/page.tsx`): a paragraph on Maharagama becoming a Parish in 1996 and
+  its growth to more than 550 families by 2006
+
+### Changed
+
+- **1940 entry** now covers the private English school, the sale of the land and the monthly Masses
+  in Catholic homes; **1981 entry** mentions the hardships behind the building of the church
+- Timeline cards all fade in after the same 0.1s delay. The delay used to grow with each card, which
+  would have left the last of eleven cards blank for a full second
+
+---
+
 ## 2026-12-23 - Christmas Carol Service 2026 Photos (Dinuka Perera)
 
 _Not yet committed. Working tree changes._
