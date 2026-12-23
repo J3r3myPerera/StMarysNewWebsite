@@ -8,6 +8,37 @@ all changes were authored by Dinuka Perera and merged by Jeremy Perera.
 
 ---
 
+## 2026-12-23 - Album Pages, Photo Viewer and Link Previews (Dinuka Perera)
+
+### Added
+
+- **A page for every album** (`src/app/events/[slug]/page.tsx`), such as `/events/good-friday-2026`, so
+  an album can be shared as a link. The address comes from the album's folder name
+- **Link previews**: links shared on WhatsApp, Facebook and similar now show a picture. Albums use
+  their cover photo and other pages use a photo of the church (`public/og-image.jpg`, 1200x630)
+- **`sitemap.xml` and `robots.txt`** (`src/app/sitemap.ts`, `src/app/robots.ts`), listing the six main
+  pages and all ten albums
+- **Structured data** for search engines in `src/app/layout.tsx`: the church's name, address, phone
+  number and social media pages
+- **`src/lib/site.ts`**: the site address and one helper for page titles, descriptions and previews
+
+### Changed
+
+- **Events Gallery page** lists the albums and links to each one, instead of expanding the photos in
+  place. It no longer sends every photo's file name to the browser
+- **Album list** moved from `src/app/events/page.tsx` to `src/lib/events.ts`, with its contents unchanged
+- **Photo viewer** (`src/components/AlbumPhotos.tsx`) rebuilt on the browser's own dialog: the page behind
+  no longer scrolls, keyboard focus stays inside and returns to the photo afterwards, clicking outside
+  the photo closes it, photos can be pinch-zoomed, and the next and previous photos load early
+- **Photo descriptions** for screen readers now read "Good Friday 2026, photo 3 of 35" instead of a
+  file name such as "DSC_2136.JPG"
+- **Carol service video** downloads only when play is pressed. It used to start as soon as the album
+  was opened
+- **Church History page title** in browser tabs and search results is now "Church History" instead of
+  "About Us", matching the menu
+
+---
+
 ## 2026-12-23 - Tablet Menu, Timeline, Text Contrast and Mobile Layout Fixes (Dinuka Perera)
 
 ### Changed
