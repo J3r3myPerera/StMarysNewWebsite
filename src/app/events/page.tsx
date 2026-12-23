@@ -361,7 +361,7 @@ export default function EventsPage() {
 
                   <div className="p-8 flex flex-col justify-between">
                     <div>
-                      <p className="text-amber-600 text-sm font-semibold tracking-widest uppercase mb-2">
+                      <p className="text-amber-700 text-sm font-semibold tracking-widest uppercase mb-2">
                         {event.date}
                       </p>
                       <h2 className="text-3xl font-bold text-blue-900 mb-3">{event.title}</h2>

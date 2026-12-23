@@ -8,6 +8,32 @@ all changes were authored by Dinuka Perera and merged by Jeremy Perera.
 
 ---
 
+## 2026-12-23 - Tablet Menu, Timeline, Text Contrast and Mobile Layout Fixes (Dinuka Perera)
+
+### Changed
+
+- **Greys** in `tailwind.config.ts`: `gray-500`, `gray-600` and `gray-700` are darker, so body text and
+  notes on white and light grey meet the 4.5:1 accessibility minimum. Body text was 3.7:1 and Mass
+  notes such as "Vigil Mass" were 1.8:1. `gray-400` and lighter are now for dark backgrounds only
+- **Small labels** that were too faint now use darker shades: amber section labels (`amber-700`), zone
+  numbers, the "Maharagama" line in the navigation bar, and the scroll-to-top arrow. Footer text and
+  captions on dark blue panels use lighter shades
+
+### Fixed
+
+- **Tablet menu** (`src/components/Navigation.tsx`): the menu button is now used below 1024px instead of
+  768px. At tablet widths the links wrapped onto two lines and "Contact" was cut off
+- **Church History timeline** (`src/app/about/page.tsx`): on desktop the year badges now sit on the
+  centre line, with the cards alternating on either side. They used to sit at the outer edges
+- **Mismatched blue**: `blue-950` was missing from the palette in `tailwind.config.ts`, so page headers
+  and dark panels faded into Tailwind's default purple-navy. It is now a darker shade of the site's
+  own navy
+- **Sideways scrolling on phones**: cards on the home and Contact pages now fade in from below instead
+  of from the side, the YouTube handle on the Contact page can wrap, and the Church History cards fit
+  screens down to 320px wide
+
+---
+
 ## 2026-12-23 - Christmas and New Year Masses, Security Update and Faster Images (Dinuka Perera)
 
 _Not yet committed. Working tree changes._

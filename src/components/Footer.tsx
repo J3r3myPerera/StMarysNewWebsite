@@ -52,7 +52,7 @@ export default function Footer() {
                     href={item.href}
                     className="text-gray-400 hover:text-amber-400 text-sm transition-colors duration-200 flex items-center gap-1.5 group"
                   >
-                    <span className="w-1 h-1 bg-gray-600 rounded-full group-hover:bg-amber-400 transition-colors" />
+                    <span className="w-1 h-1 bg-gray-500 rounded-full group-hover:bg-amber-400 transition-colors" />
                     {item.name}
                   </Link>
                 </li>
@@ -75,7 +75,7 @@ export default function Footer() {
                     <span className="text-amber-400 font-semibold tabular-nums">{m.time}</span>
                   </div>
                   {m.note && (
-                    <span className="text-gray-500 text-xs italic">{m.note}</span>
+                    <span className="text-gray-400 text-xs italic">{m.note}</span>
                   )}
                 </li>
               ))}
@@ -108,10 +108,10 @@ export default function Footer() {
         </div>
 
         <div className="border-t border-gray-800 mt-12 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-gray-500 text-sm">
+          <p className="text-gray-400 text-sm">
             © 2026 St. Mary&apos;s Church Maharagama. All rights reserved.
           </p>
-          <p className="text-gray-600 text-xs">
+          <p className="text-gray-400 text-xs">
             Built voluntarily by{' '}
             <a
               href="https://personal-webiste-pi.vercel.app/"
