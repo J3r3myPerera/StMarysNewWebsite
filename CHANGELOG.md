@@ -8,6 +8,39 @@ all changes were authored by Dinuka Perera and merged by Jeremy Perera.
 
 ---
 
+## 2026-12-23 - Code Cleanup and Less Animation (Dinuka Perera)
+
+### Added
+
+- **`src/lib/masses.ts`**: the regular Mass times in one place, used by the Mass Schedules page, the
+  footer and the search result description
+- **`src/lib/parish.ts`**: the phone number, address, office hours and social media links in one place,
+  used by the footer, the Contact and Mass Schedules pages and the structured data
+- **`src/data/albums.json`**: the only list of gallery albums. `src/lib/events.ts` reads it and writes
+  the dates out, so `2026-04-03` shows as "Friday, 3 April 2026"
+- **Reduced motion**: visitors who ask their device for less motion no longer get transitions or smooth
+  scrolling (`src/app/globals.css`)
+
+### Changed
+
+- **Pages no longer fade in while scrolling.** Text is visible straight away, even before the page's
+  scripts have loaded. The hover effects and the bouncing scroll arrow are still there
+- **Christmas greeting** and its animation library download only for visitors who are about to see it
+  (`src/components/ChristmasGreetingLoader.tsx`)
+- **Phone and tablet menu** opens without an animation, and tells screen readers whether it is open
+- **Footer office hours** use the same wording as the Contact page ("8:00 AM" instead of "8 AM")
+- **Weekday Mass cards** no longer repeat the location in a second line
+- **`img/events/` is no longer in Git.** It held a second copy of every gallery photo. The site uses
+  the copies in `public/events/`
+
+### Removed
+
+- `img/events/manifest.json`, replaced by `src/data/albums.json`
+- The old static export (`out/`), `deploy.sh` and `DEPLOYMENT.md`, which described hosting the site no
+  longer uses
+- The unused `@headlessui/react` package, unused styles and colours, the five Next.js sample icons in
+  `public/`, and a duplicate of the priest photo in `img/`
+
 ## 2026-12-23 - Album Pages, Photo Viewer and Link Previews (Dinuka Perera)
 
 ### Added

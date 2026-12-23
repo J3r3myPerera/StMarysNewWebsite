@@ -1,6 +1,3 @@
-'use client';
-
-import { motion } from 'framer-motion';
 
 const timeline = [
   {
@@ -72,43 +69,28 @@ export default function About() {
           }}
         />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="text-center"
-          >
+          <div className="text-center">
             <h1 className="text-5xl md:text-6xl font-bold mb-6">Church History</h1>
             <p className="text-xl text-blue-100 max-w-2xl mx-auto leading-relaxed">
               St. Mary&apos;s Church, Maharagama: Our Lady of the Assumption Parish
             </p>
-          </motion.div>
+          </div>
         </div>
       </section>
 
       <section className="py-24 bg-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
-          >
+          <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold text-blue-900">Church History</h2>
-          </motion.div>
+          </div>
 
           <div className="relative">
             <div className="absolute left-8 md:left-1/2 top-0 bottom-0 w-px -translate-x-1/2 bg-blue-200" />
 
             <div className="space-y-12">
               {timeline.map((item, index) => (
-                <motion.div
+                <div
                   key={item.year}
-                  initial={{ opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.7, delay: 0.1 }}
-                  viewport={{ once: true }}
                   className={`relative flex items-start gap-4 md:gap-8 ${
                     index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'
                   }`}
@@ -128,7 +110,7 @@ export default function About() {
                   </div>
 
                   <div className="hidden md:block flex-1 md:order-3" />
-                </motion.div>
+                </div>
               ))}
             </div>
           </div>
@@ -148,23 +130,11 @@ export default function About() {
           }}
         />
         <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-            className="text-center mb-12"
-          >
+          <div className="text-center mb-12">
             <h2 className="text-4xl md:text-5xl font-bold text-white">Message from the Parish Priest</h2>
-          </motion.div>
+          </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            viewport={{ once: true }}
-            className="bg-white/10 backdrop-blur-sm rounded-3xl border border-white/20 p-8 md:p-12"
-          >
+          <div className="bg-white/10 backdrop-blur-sm rounded-3xl border border-white/20 p-8 md:p-12">
             <span className="text-7xl font-serif text-amber-400/40 leading-none block -mb-4">&ldquo;</span>
             <div className="space-y-4 text-blue-100 leading-relaxed">
               <p className="font-medium text-white">Dear Friends and Visitors,</p>
@@ -188,7 +158,7 @@ export default function About() {
               <p className="text-white font-bold text-xl">Rev. Fr. Sudath Gunetilleke</p>
               <p className="text-blue-200 text-sm mt-0.5">Parish Priest · St. Mary&apos;s Parish, Maharagama</p>
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
     </div>

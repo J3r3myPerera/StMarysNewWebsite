@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ChevronLeft } from 'lucide-react';
 import AlbumPhotos from '@/components/AlbumPhotos';
-import { albumFile, albumSlug, publishedAlbums } from '@/lib/events';
+import { albumDate, albumFile, albumSlug, publishedAlbums } from '@/lib/events';
 import { pageMetadata } from '@/lib/site';
 
 type Props = { params: Promise<{ slug: string }> };
@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return pageMetadata({
     title: `${album.title} | St. Mary's Church Maharagama`,
-    description: `${album.title} at St. Mary's Church Maharagama, ${album.date}: ${contents}.`,
+    description: `${album.title} at St. Mary's Church Maharagama, ${albumDate(album)}: ${contents}.`,
     path: `/events/${slug}`,
     image: cover ? { url: albumFile(album, cover), alt: album.title } : undefined,
   });
@@ -51,7 +51,7 @@ export default async function AlbumPage({ params }: Props) {
             <ChevronLeft className="w-4 h-4" /> All albums
           </Link>
           <h1 className="text-4xl md:text-5xl font-bold mb-3">{album.title}</h1>
-          <p className="text-lg text-blue-100">{album.date}</p>
+          <p className="text-lg text-blue-100">{albumDate(album)}</p>
         </div>
       </section>
 

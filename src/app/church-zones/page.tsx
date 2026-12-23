@@ -1,6 +1,3 @@
-'use client';
-
-import { motion } from 'framer-motion';
 import { Users, MapPin, Phone, MessageCircle } from 'lucide-react';
 
 const zones = [
@@ -49,7 +46,7 @@ export default function ChurchZones() {
           style={{ backgroundImage: 'radial-gradient(circle, white 1px, transparent 1px)', backgroundSize: '40px 40px' }}
         />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
+          <div>
             <div className="flex items-center justify-center gap-3 mb-4">
               <span className="h-px w-8 bg-amber-400" />
               <span className="text-amber-400 text-sm font-semibold tracking-widest uppercase">Parish Organisation</span>
@@ -59,37 +56,24 @@ export default function ChurchZones() {
             <p className="text-xl text-blue-100 max-w-2xl mx-auto">
               Our parish is organised into 16 zones for better community engagement and pastoral care
             </p>
-          </motion.div>
+          </div>
         </div>
       </section>
 
       <section className="py-24 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-            viewport={{ once: true }}
-            className="text-center mb-14"
-          >
+          <div className="text-center mb-14">
             <div className="flex items-center justify-center gap-3 mb-3">
               <span className="h-px w-8 bg-amber-400" />
               <span className="text-amber-700 text-sm font-semibold tracking-widest uppercase">16 Zones</span>
               <span className="h-px w-8 bg-amber-400" />
             </div>
             <h2 className="text-4xl font-bold text-blue-900">Parish Zones &amp; Coordinators</h2>
-          </motion.div>
+          </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {zones.map((item, index) => (
-              <motion.div
-                key={item.zone}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: (index % 8) * 0.05 }}
-                viewport={{ once: true }}
-                className="group bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 overflow-hidden"
-              >
+              <div key={item.zone} className="group bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 overflow-hidden">
                 <div className="h-1.5 bg-gradient-to-r from-blue-700 to-blue-900" />
                 <div className="p-5">
                   <div className="flex items-start justify-between mb-3">
@@ -115,7 +99,7 @@ export default function ChurchZones() {
                     </div>
                   </div>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
@@ -123,13 +107,7 @@ export default function ChurchZones() {
 
       <section className="py-16 bg-white">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-            viewport={{ once: true }}
-            className="bg-gradient-to-br from-blue-950 via-blue-900 to-blue-800 rounded-3xl p-8 md:p-10 text-white text-center"
-          >
+          <div className="bg-gradient-to-br from-blue-950 via-blue-900 to-blue-800 rounded-3xl p-8 md:p-10 text-white text-center">
             <div className="w-14 h-14 bg-amber-400/20 rounded-2xl flex items-center justify-center mx-auto mb-5">
               <Phone className="w-7 h-7 text-amber-300" />
             </div>
@@ -137,28 +115,21 @@ export default function ChurchZones() {
             <p className="text-blue-200 mb-5">Please contact the Parish Secretary:</p>
             <p className="text-2xl font-bold text-amber-300">Mrs. Priyanka Perera</p>
             <p className="text-blue-200 text-sm mt-1">Parish Secretary · St. Mary&apos;s Church, Maharagama</p>
-          </motion.div>
+          </div>
         </div>
       </section>
 
       <section className="py-16 bg-gray-50">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-3 gap-6">
-            {highlights.map(({ icon: Icon, title, desc }, i) => (
-              <motion.div
-                key={title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: i * 0.1 }}
-                viewport={{ once: true }}
-                className="bg-white rounded-2xl border border-gray-100 p-6 text-center hover:shadow-md transition-shadow"
-              >
+            {highlights.map(({ icon: Icon, title, desc }) => (
+              <div key={title} className="bg-white rounded-2xl border border-gray-100 p-6 text-center hover:shadow-md transition-shadow">
                 <div className="w-12 h-12 bg-gradient-to-br from-blue-600 to-blue-900 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-md">
                   <Icon className="w-6 h-6 text-white" />
                 </div>
                 <h3 className="text-lg font-bold text-blue-900 mb-2">{title}</h3>
                 <p className="text-gray-600 text-sm leading-relaxed">{desc}</p>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>

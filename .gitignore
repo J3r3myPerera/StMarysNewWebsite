@@ -4,3 +4,6 @@ out/
 *.log
 .env*.local
 .DS_Store
+*.tsbuildinfo
+# Photo originals waiting to be added to the gallery. The site only uses the copies in public/events/
+img/events/

@@ -1,12 +1,12 @@
 # St. Mary's Church Maharagama - Modern Website
 
-A modern, responsive website for St. Mary's Church Maharagama built with Next.js, TypeScript, Tailwind CSS, and Framer Motion.
+A modern, responsive website for St. Mary's Church Maharagama built with Next.js, TypeScript, and Tailwind CSS.
 
 ## Features
 
 - **Christmas Welcome Overlay**: A 10 second Advent wreath animation on the home page - the candles light one by one, each flame flickering and swaying like a real candle, followed by a "Wishing you a Blessed Christmas" greeting. How many candles are lit follows the Advent calendar, and the overlay stops showing on 6 January
 - **Christmas & New Year Masses**: The four special Mass times on the home and Mass Schedules pages. Each one drops off after it has taken place, and the section disappears after 1 January 2027
-- **Scroll-Aware Navigation**: Transparent nav overlaying the hero on the home page, becoming a frosted-glass white bar on scroll; animated active-link underline indicator
+- **Scroll-Aware Navigation**: Transparent nav overlaying the hero on the home page, becoming a frosted-glass white bar on scroll; the current page is underlined
 - **Full-Screen Hero**: Immersive church background image with multi-layer gradient overlay, amber eyebrow label, two CTAs (three while the Christmas & New Year Masses are showing), and a bouncing scroll indicator
 - **Two-Column Layout**: Church history and feature cards side by side with hover lift effects
 - **Parish Priest Section**: Glassmorphism card with decorative quote mark, message, and priest photo
@@ -18,8 +18,9 @@ A modern, responsive website for St. Mary's Church Maharagama built with Next.js
 - **Card-Based Contact**: Contact info, social media, and call-to-action as polished individual cards
 - **Enhanced Footer**: 4-column layout with church logo, weekend mass quick-reference, and contact details
 - **Church Logo & Favicon**: St. Mary's church logo displayed in navigation and as the browser tab favicon
-- **Mobile-First**: Fully responsive across all devices, with an animated menu (AnimatePresence) on phones and tablets below 1024px
-- **Fast Performance**: Built with Next.js for optimal performance
+- **Mobile-First**: Fully responsive across all devices, with a menu button on phones and tablets below 1024px
+- **Fast Pages**: Text shows straight away without waiting for scripts, and the Christmas greeting is only downloaded by visitors who will see it
+- **Reduced Motion**: Animations are switched off for visitors who ask their device for less motion
 - **Search Engines**: Page titles and descriptions, sitemap, robots.txt, and structured data with the church's address
 
 ## Tech Stack
@@ -27,7 +28,7 @@ A modern, responsive website for St. Mary's Church Maharagama built with Next.js
 - **Framework**: Next.js 15 (App Router)
 - **Language**: TypeScript
 - **Styling**: Tailwind CSS
-- **Animations**: Framer Motion
+- **Animations**: CSS, with Framer Motion for the Christmas greeting only
 - **Icons**: Lucide React
 - **Font**: Inter (Google Fonts)
 
@@ -37,7 +38,7 @@ A modern, responsive website for St. Mary's Church Maharagama built with Next.js
    - Christmas Welcome Overlay: Full-screen Advent wreath animation shown once per browser session on first arrival. The candles light in turn (three until 19 December 6pm, four until Christmas Day, then all five including the Christ candle), and the greeting and Isaiah 9:2 verse fade in. Not shown from 6 January 2027. It fades away after 10 seconds (click, tap or Escape closes it early)
    - Hero Section: Full-screen church photo with layered gradient overlay, amber "Our Lady of the Assumption Parish" eyebrow, two CTA buttons (View Mass Schedules / About the Church) plus a seasonal "Christmas & New Year Masses" button, and scroll indicator
    - Christmas & New Year Masses (`#christmas-masses`): dates and times of the four Masses, held in both Maharagama and Boralesgamuwa, with a note that the usual weekday Masses are not held on those days. Shown until 1 January 2027
-   - Church History: Church history excerpt with animated feature cards (Worship, Invitation, Education)
+   - Church History: Church history excerpt with feature cards (Worship, Invitation, Education)
    - Parish Priest Message: Glassmorphism dark-blue card with decorative quote mark and priest photo side-by-side
 
 2. **Church History Page**:
@@ -124,12 +125,14 @@ The website uses a deep navy/blue primary palette (`blue-800` to `blue-950`) wit
 - **Mass Schedules Page**: `src/app/mass-schedules/page.tsx`
 - **Contact Page**: `src/app/contact/page.tsx`
 - **Events Gallery Page**: `src/app/events/page.tsx` (album list) and `src/app/events/[slug]/page.tsx` (album pages)
-- **Album List**: `src/lib/events.ts`
+- **Regular Mass Times**: `src/lib/masses.ts`, used by the Mass Schedules page, footer and search result description
+- **Phone, Address, Office Hours and Social Links**: `src/lib/parish.ts`, used everywhere they appear on the site
+- **Album List**: `src/data/albums.json`, read by `src/lib/events.ts`
 - **Photo Viewer**: `src/components/AlbumPhotos.tsx`
 - **Site Address and Link Previews**: `src/lib/site.ts`; structured data is in `src/app/layout.tsx`
 - **Navigation**: `src/components/Navigation.tsx`
 - **Footer**: `src/components/Footer.tsx`
-- **Christmas Welcome Overlay**: `src/components/ChristmasGreeting.tsx`; the wording, candle order and animation timings all live at the top of this file
+- **Christmas Welcome Overlay**: `src/components/ChristmasGreeting.tsx`; the wording, candle order and animation timings all live at the top of this file. `src/components/ChristmasGreetingLoader.tsx` decides whether to download it
 - **Christmas Candle Schedule**: `src/lib/christmasSchedule.ts`; the dates the fourth candle and the Christ candle are lit, and the date the overlay stops showing (Sri Lanka time)
 - **Christmas & New Year Masses**: `src/lib/specialMasses.ts` holds the dates, times, location and notes; `src/components/SpecialMasses.tsx` displays them
 - **Page Not Found**: `src/app/not-found.tsx`
@@ -148,10 +151,10 @@ The website uses a deep navy/blue primary palette (`blue-800` to `blue-950`) wit
 ### Adding New Events
 To add a new event to the gallery:
 
-1. Place the source photos in `img/events/<folder-name>/`
-2. Copy them to `public/events/<folder-name>/` for the site to serve
-3. Add a new entry to the `events` array in `src/lib/events.ts`, following the same structure as the existing entries
-4. Add a matching entry to `img/events/manifest.json`
+1. Resize the photos (under 300 KB each) and put them in `public/events/<folder-name>/`
+2. Add an entry at the top of `src/data/albums.json`, following the same structure as the existing entries. Write the date as `2026-08`, or `2026-04-03` for a single-day event
+
+`img/events/` is ignored by Git and can be used to hold photos while you prepare them.
 
 The album page, sitemap entry and link preview are created automatically. The page address comes from the folder name (`goodFriday_2026` becomes `/events/good-friday-2026`), so do not rename a folder once its album has been shared.
 
@@ -180,9 +183,14 @@ For questions about the website or church information:
 - **Phone**: +94 112843561
 - **Address**: St. Mary's Church, Church Garden's, Mahamegawatte, Maharagama, Sri Lanka
 - **Facebook**: [St. Mary's Church Maharagama](https://web.facebook.com/profile.php?id=61577346539650)
-- **YouTube**: [St. Mary's Church Maharagama](https://youtube.com/@st.maryschurchmaharagama?si=O9pld9_H5s1-RZO1)
+- **YouTube**: [St. Mary's Church Maharagama](https://youtube.com/@st.maryschurchmaharagama)
 
 ## Recent Updates
+
+### December 2026: Code Cleanup and Less Animation
+- **Text shows straight away**: pages no longer fade in while scrolling
+- **One place to edit**: Mass times are in `src/lib/masses.ts`, contact details in `src/lib/parish.ts`, and albums in `src/data/albums.json`
+- **Smaller repository**: the second copy of every gallery photo, the old static export and unused files are gone
 
 A full, dated history of every change is kept in [CHANGELOG.md](./CHANGELOG.md).
 

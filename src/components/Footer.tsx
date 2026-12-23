@@ -1,7 +1,18 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { Facebook, Youtube, Phone, MapPin, Clock } from 'lucide-react';
+import { weekendMasses } from '@/lib/masses';
 import { navItems } from '@/lib/nav';
+import {
+  COUNTRY,
+  FACEBOOK_URL,
+  OFFICE_HOURS,
+  PHONE,
+  PHONE_LINK,
+  STREET,
+  TOWN,
+  YOUTUBE_URL,
+} from '@/lib/parish';
 
 export default function Footer() {
   return (
@@ -23,7 +34,7 @@ export default function Footer() {
             </p>
             <div className="flex gap-3 mt-5">
               <a
-                href="https://web.facebook.com/profile.php?id=61577346539650"
+                href={FACEBOOK_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-9 h-9 bg-blue-700 rounded-lg flex items-center justify-center hover:bg-blue-600 transition-colors"
@@ -32,7 +43,7 @@ export default function Footer() {
                 <Facebook className="w-4 h-4" />
               </a>
               <a
-                href="https://youtube.com/@st.maryschurchmaharagama?si=O9pld9_H5s1-RZO1"
+                href={YOUTUBE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-9 h-9 bg-red-700 rounded-lg flex items-center justify-center hover:bg-red-600 transition-colors"
@@ -63,19 +74,14 @@ export default function Footer() {
           <div>
             <h4 className="text-sm font-semibold text-gray-300 uppercase tracking-widest mb-5">Weekend Masses</h4>
             <ul className="space-y-3 text-sm">
-              {[
-                { day: 'Saturday', time: '7:30 AM', lang: 'Sinhala' },
-                { day: 'Saturday', time: '6:00 PM', lang: 'English (Vigil)' },
-                { day: 'Sunday', time: '7:30 AM', lang: 'Sinhala' },
-                { day: 'Sunday', time: '5:30 PM', lang: 'Bilingual', note: 'At Boralesgamuwa Church' },
-              ].map((m) => (
+              {weekendMasses.map((m) => (
                 <li key={m.day + m.time} className="flex flex-col gap-0.5">
                   <div className="flex items-center justify-between gap-4">
-                    <span className="text-gray-400">{m.day} · {m.lang}</span>
+                    <span className="text-gray-400">{m.day} · {m.language}{m.vigil && ' (Vigil)'}</span>
                     <span className="text-amber-400 font-semibold tabular-nums">{m.time}</span>
                   </div>
-                  {m.note && (
-                    <span className="text-gray-400 text-xs italic">{m.note}</span>
+                  {m.location && (
+                    <span className="text-gray-400 text-xs italic">At {m.location}</span>
                   )}
                 </li>
               ))}
@@ -87,20 +93,20 @@ export default function Footer() {
             <ul className="space-y-4">
               <li className="flex items-start gap-3">
                 <Phone className="w-4 h-4 text-amber-400 mt-0.5 flex-shrink-0" />
-                <a href="tel:+94112843561" className="text-gray-400 hover:text-white text-sm transition-colors">
-                  +94 112843561
+                <a href={PHONE_LINK} className="text-gray-400 hover:text-white text-sm transition-colors">
+                  {PHONE}
                 </a>
               </li>
               <li className="flex items-start gap-3">
                 <MapPin className="w-4 h-4 text-amber-400 mt-0.5 flex-shrink-0" />
                 <p className="text-gray-400 text-sm">
-                  Church Garden&apos;s, Mahamegawatte,<br />Maharagama, Sri Lanka
+                  {STREET},<br />{TOWN}, {COUNTRY}
                 </p>
               </li>
               <li className="flex items-start gap-3">
                 <Clock className="w-4 h-4 text-amber-400 mt-0.5 flex-shrink-0" />
                 <p className="text-gray-400 text-sm">
-                  Mon – Fri: 8 AM – 5 PM<br />Sat: 8 AM – 12 PM
+                  {OFFICE_HOURS.weekdays}<br />{OFFICE_HOURS.saturday}
                 </p>
               </li>
             </ul>
