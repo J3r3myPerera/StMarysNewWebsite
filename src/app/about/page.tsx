@@ -21,7 +21,7 @@ const timeline = [
   {
     year: '1956',
     title: 'Fr. Don Sylvester at Pannipitiya',
-    desc: 'Rev. Fr. Don Sylvester came to Pannipitiya as its first resident priest. He renovated the Maharagama chapel and worked hard to develop the area, which also included Boralasgamuwa. When the Government considered acquiring part of the Church land for the Training College, he settled Catholic families on it and prevented the move. Frs. Ediriwickrama and Boniface Mendis later served Maharagama from Pannipitiya.',
+    desc: 'Rev. Fr. Don Sylvester came to Pannipitiya as its first resident priest. He renovated the Maharagama chapel and worked hard to develop the area, which also included Boralesgamuwa. When the Government considered acquiring part of the Church land for the Training College, he settled Catholic families on it and prevented the move. Frs. Ediriwickrama and Boniface Mendis later served Maharagama from Pannipitiya.',
   },
   {
     year: '1958',
@@ -31,7 +31,7 @@ const timeline = [
   {
     year: '1974',
     title: 'Arrival of Fr. Francis Fernando',
-    desc: 'Rev. Fr. Francis Fernando became Parish Priest of Pannipitiya, bringing a spiritual awakening among the faithful of Maharagama and Boralasgamuwa. His primary concern was to build a church for the rapidly growing Catholic population. In Boralasgamuwa, Sunday Mass was then celebrated in a private home, and later in the community hall.',
+    desc: 'Rev. Fr. Francis Fernando became Parish Priest of Pannipitiya, bringing a spiritual awakening among the faithful of Maharagama and Boralesgamuwa. His primary concern was to build a church for the rapidly growing Catholic population. In Boralesgamuwa, Sunday Mass was then celebrated in a private home, and later in the community hall.',
   },
   {
     year: '1981',
@@ -50,13 +50,13 @@ const timeline = [
   },
   {
     year: '2004',
-    title: 'St. Anthony\'s Church, Boralasgamuwa',
-    desc: 'The church in Boralasgamuwa, dedicated to St. Anthony, was completed under Fr. Claude Nonis with the dedication and sacrifice of the Catholics there. It was blessed by the Archbishop, Most Rev. Dr. Oswald Gomis, on 27th June 2004.',
+    title: 'St. Anthony\'s Church, Boralesgamuwa',
+    desc: 'The church in Boralesgamuwa, dedicated to St. Anthony, was completed under Fr. Claude Nonis with the dedication and sacrifice of the Catholics there. It was blessed by the Archbishop, Most Rev. Dr. Oswald Gomis, on 27th June 2004.',
   },
   {
     year: '2006',
     title: 'Silver Jubilee',
-    desc: 'The church reached its 25th year, with a Jubilee Mass and procession arranged for Sunday, 20th August 2006, and Archbishop Emeritus Most Rev. Dr. Nicholas Marcus Fernando to preside. By then the Parish, including Boralasgamuwa, had grown to more than 550 families, and its weekly ministry to patients at the Cancer Hospital had been extended to Sri Jayewardenapura Hospital.',
+    desc: 'The church reached its 25th year, with a Jubilee Mass and procession arranged for Sunday, 20th August 2006, and Archbishop Emeritus Most Rev. Dr. Nicholas Marcus Fernando to preside. By then the Parish, including Boralesgamuwa, had grown to more than 550 families, and its weekly ministry to patients at the Cancer Hospital had been extended to Sri Jayewardenapura Hospital.',
   },
 ];
 

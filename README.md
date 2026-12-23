@@ -5,8 +5,9 @@ A modern, responsive website for St. Mary's Church Maharagama built with Next.js
 ## Features
 
 - **Christmas Welcome Overlay**: A 10 second Advent wreath animation on the home page - the candles light one by one, each flame flickering and swaying like a real candle, followed by a "Wishing you a Blessed Christmas" greeting. How many candles are lit follows the Advent calendar, and the overlay stops showing on 6 January
+- **Christmas & New Year Masses**: The four special Mass times on the home and Mass Schedules pages. Each one drops off after it has taken place, and the section disappears after 1 January 2027
 - **Scroll-Aware Navigation**: Transparent nav overlaying the hero on the home page, becoming a frosted-glass white bar on scroll; animated active-link underline indicator
-- **Full-Screen Hero**: Immersive church background image with multi-layer gradient overlay, amber eyebrow label, two CTAs, and a bouncing scroll indicator
+- **Full-Screen Hero**: Immersive church background image with multi-layer gradient overlay, amber eyebrow label, two CTAs (three while the Christmas & New Year Masses are showing), and a bouncing scroll indicator
 - **Two-Column Layout**: Church history and feature cards side by side with hover lift effects
 - **Parish Priest Section**: Glassmorphism card with decorative quote mark, message, and priest photo
 - **Timeline History**: Church history rendered as a visual timeline (1940 → 2006) on the About page
@@ -33,7 +34,8 @@ A modern, responsive website for St. Mary's Church Maharagama built with Next.js
 
 1. **Home Page**:
    - Christmas Welcome Overlay: Full-screen Advent wreath animation shown once per browser session on first arrival. The candles light in turn (three until 19 December 6pm, four until Christmas Day, then all five including the Christ candle), and the greeting and Isaiah 9:2 verse fade in. Not shown from 6 January 2027. It fades away after 10 seconds (click, tap or Escape closes it early)
-   - Hero Section: Full-screen church photo with layered gradient overlay, amber "Our Lady of the Assumption Parish" eyebrow, two CTA buttons (View Mass Schedules / About the Church), and scroll indicator
+   - Hero Section: Full-screen church photo with layered gradient overlay, amber "Our Lady of the Assumption Parish" eyebrow, two CTA buttons (View Mass Schedules / About the Church) plus a seasonal "Christmas & New Year Masses" button, and scroll indicator
+   - Christmas & New Year Masses (`#christmas-masses`): dates and times of the four Masses, held in both Maharagama and Boralesgamuwa, with a note that the usual weekday Masses are not held on those days. Shown until 1 January 2027
    - Church History: Church history excerpt with animated feature cards (Worship, Invitation, Education)
    - Parish Priest Message: Glassmorphism dark-blue card with decorative quote mark and priest photo side-by-side
 
@@ -42,6 +44,7 @@ A modern, responsive website for St. Mary's Church Maharagama built with Next.js
    - Parish priest message in a full-width glassmorphism card
 
 3. **Mass Schedules Page**:
+   - Christmas & New Year Masses: the same seasonal section as the home page, shown first
    - Weekday Schedule: Cards with gradient top strip, large time display, and hover scale on icon
    - Weekend Masses: Cards with Sinhala / English / Bilingual language chips
    - Special Services: Left-bordered cards (Eucharistic Adoration, Holy Days, Praise & Worship, Novenas)
@@ -65,7 +68,10 @@ A modern, responsive website for St. Mary's Church Maharagama built with Next.js
    - Interactive Google Maps with "Open in Google Maps" link
    - First-Time Visitors and Getting Here info panels
 
-7. **Footer**:
+7. **Page Not Found (404)**:
+   - Short message with links to the home page and Mass Schedules
+
+8. **Footer**:
    - 4-column: Brand (logo + social icons) / Quick Links / Weekend Masses quick-reference / Contact
    - Amber gradient accent bar at top
    - Amber dot bullets on quick links; amber-coloured mass times
@@ -74,7 +80,7 @@ A modern, responsive website for St. Mary's Church Maharagama built with Next.js
 
 ### Prerequisites
 
-- Node.js 18+
+- Node.js 20.9+
 - npm or yarn
 
 ### Installation
@@ -120,13 +126,15 @@ The website uses a deep navy/blue primary palette (`blue-800` to `blue-950`) wit
 - **Footer**: `src/components/Footer.tsx`
 - **Christmas Welcome Overlay**: `src/components/ChristmasGreeting.tsx`; the wording, candle order and animation timings all live at the top of this file
 - **Christmas Candle Schedule**: `src/lib/christmasSchedule.ts`; the dates the fourth candle and the Christ candle are lit, and the date the overlay stops showing (Sri Lanka time)
+- **Christmas & New Year Masses**: `src/lib/specialMasses.ts` holds the dates, times, location and notes; `src/components/SpecialMasses.tsx` displays them
+- **Page Not Found**: `src/app/not-found.tsx`
 - **Shared Nav Links**: `src/lib/nav.ts`, single source of truth for navigation items used by both the nav bar and footer
 - **Global Styles**: `src/app/globals.css`
 - **Images**: Static assets in `public/`
 
 ### Images
-- **Background**: `churchMaincomp.jpg`, hero section
-- **Logo & Favicon**: `logo2.png`, navigation, footer, and browser tab icon (`public/logo2.png`, `src/app/icon.png`)
+- **Background**: `public/churchMaincomp.jpg` (2560px wide), hero section. Full-size original in `img/churchMaincomp.jpg`
+- **Logo & Favicon**: `public/logo2.png` (navigation and footer), and `src/app/favicon.ico`, `src/app/icon.png` and `src/app/apple-icon.png` (browser tab and home screen icons). Keep these small; the full-size original is `img/logo2.png`
 - **Priest Photo**: `priest-message.jpg`, home and about pages
 - **Event Videos**: `public/events/christmasCarolService_2026/` (video and poster image), used on the Events Gallery page. Encode videos to 720p H.264 MP4 with `-movflags +faststart` and keep each file under 50 MB
 - **Event Photos**: `public/events/unitedInChristmasGetTogether_2026/`, `public/events/christmasCarolService_2026/`, `public/events/FrSanjeewaMendisJubileeCelebration/`, `public/events/churchFeastProcession_2026/`, `public/events/churchFeast_2026/`, `public/events/churchFeastVespers/`, `public/events/mayFeastProcession_2026/`, `public/events/mayFeastMass_2026/`, `public/events/goodFriday_2026/`, and `public/events/holySaturday_2026/`, used on the Events Gallery page
@@ -145,7 +153,7 @@ To add a new event to the gallery:
 - **Parish Priest**: Rev. Fr. Sudath Gunetilleke with personal welcome message
 - **Feature Cards**: Worship, Our Invitation, and Education
 - **Church Zones**: 16 parish zones (Church Garden, Highlevel Road, Temple Road, Dambahena, Pamunuwa, Janatha Mawatha, Pathiragoda, Navinna, Wattegedera, Alhena, Ambagahapura I & II, Ambillawatta, Godigamuwa, Arawwala I & II)
-- **Mass Schedules**: Weekday, weekend (with language), special services, and important info
+- **Mass Schedules**: Christmas and New Year Masses, weekday, weekend (with language), special services, and important info
 - **Contact**: Phone, address, office hours, Facebook, YouTube, and Google Maps
 - **Christmas Greeting**: Advent wreath welcome overlay on the home page with "Wishing you a Blessed Christmas" and Isaiah 9:2
 - **Events Gallery**: United In Christmas Get-together 2026 (89 photos), Christmas Carol Service 2026 (29 photos and a video), 25 Years Jubilee Celebration of Fr Sanjeewa (77 photos), Church Feast 2026 - Procession (61 photos), Church Feast Holy Mass 2026 (67 photos), Church Feast Vespers 2026 (86 photos), May Feast Procession 2026 (127 photos), May Feast Mass 2026 (71 photos), Good Friday 2026 (35 photos), Holy Saturday 2026 (84 photos)
@@ -169,6 +177,12 @@ For questions about the website or church information:
 ## Recent Updates
 
 A full, dated history of every change is kept in [CHANGELOG.md](./CHANGELOG.md).
+
+### December 2026: Christmas and New Year Masses, Security Update and Faster Images
+- **Christmas & New Year Masses** on the home and Mass Schedules pages: 24 December 11:30 PM (begins with carols), 25 December 8:00 AM, 31 December 11:30 PM (begins with Benediction) and 1 January 8:00 AM, in both Maharagama and Boralesgamuwa. The usual weekday Masses are not held on those days. A home hero button links to them, and they disappear on their own once they are over
+- **Next.js 15.5.31** and other package updates, fixing published security vulnerabilities. Local development now needs Node.js 20.9 or later
+- **Faster loading**: site icons cut from 5.7 MB to under 20 KB each, and the home hero photo from 1.5 MB to about 36 to 56 KB on phones
+- **New "Page not found" page**, readable in dark mode
 
 ### December 2026: Church History Timeline Extended to 2006
 - **Church History page**: seven new timeline entries (1956, 1958, 1974, 1996, 2002, 2004, 2006) and a fuller 1940 entry, taken from Mr. Norbert Manatunga's August 2006 Silver Jubilee article, which is credited below the timeline

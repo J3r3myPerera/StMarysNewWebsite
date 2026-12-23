@@ -67,7 +67,7 @@ export default function Footer() {
                 { day: 'Saturday', time: '7:30 AM', lang: 'Sinhala' },
                 { day: 'Saturday', time: '6:00 PM', lang: 'English (Vigil)' },
                 { day: 'Sunday', time: '7:30 AM', lang: 'Sinhala' },
-                { day: 'Sunday', time: '5:30 PM', lang: 'Bilingual', note: 'At Boralessgamuwa Church' },
+                { day: 'Sunday', time: '5:30 PM', lang: 'Bilingual', note: 'At Boralesgamuwa Church' },
               ].map((m) => (
                 <li key={m.day + m.time} className="flex flex-col gap-0.5">
                   <div className="flex items-center justify-between gap-4">
