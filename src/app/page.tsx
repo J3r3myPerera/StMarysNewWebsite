@@ -5,16 +5,17 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Heart, Users, BookOpen, ChevronDown } from 'lucide-react';
 import ChristmasGreeting from '@/components/ChristmasGreeting';
+import SpecialMasses, { SPECIAL_MASSES_ID, useUpcomingMasses } from '@/components/SpecialMasses';
 
 export default function Home() {
+  const hasSpecialMasses = useUpcomingMasses().length > 0;
+
   return (
     <div>
       <ChristmasGreeting />
 
-      <section
-        className="relative bg-cover bg-center bg-no-repeat text-white h-screen flex items-center justify-center -mt-20"
-        style={{ backgroundImage: "url('/churchMaincomp.jpg')" }}
-      >
+      <section className="relative text-white min-h-screen pt-28 pb-24 flex items-center justify-center -mt-20">
+        <Image src="/churchMaincomp.jpg" alt="" fill priority sizes="100vw" className="object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-blue-950/90 via-black/50 to-black/20" />
         <div
           className="absolute inset-0 opacity-5"
@@ -50,6 +51,14 @@ export default function Home() {
             </p>
 
             <div className="flex flex-col sm:flex-row flex-wrap gap-4 justify-center">
+              {hasSpecialMasses && (
+                <a
+                  href={`#${SPECIAL_MASSES_ID}`}
+                  className="bg-white text-blue-900 px-8 py-3.5 rounded-xl font-semibold text-sm tracking-wide hover:bg-amber-50 transition-all duration-200 shadow-lg hover:shadow-xl hover:-translate-y-0.5"
+                >
+                  Christmas &amp; New Year Masses
+                </a>
+              )}
               <Link
                 href="/mass-schedules"
                 className="bg-amber-400 text-blue-950 px-8 py-3.5 rounded-xl font-semibold text-sm tracking-wide hover:bg-amber-300 transition-all duration-200 shadow-lg hover:shadow-xl hover:-translate-y-0.5"
@@ -81,6 +90,8 @@ export default function Home() {
           </motion.div>
         </motion.div>
       </section>
+
+      <SpecialMasses />
 
       <section className="py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

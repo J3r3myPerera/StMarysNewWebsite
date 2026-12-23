@@ -8,6 +8,54 @@ all changes were authored by Dinuka Perera and merged by Jeremy Perera.
 
 ---
 
+## 2026-12-23 - Christmas and New Year Masses, Security Update and Faster Images (Dinuka Perera)
+
+_Not yet committed. Working tree changes._
+
+### Added
+
+- **Christmas & New Year Masses section** (`src/components/SpecialMasses.tsx`), directly below the hero
+  on the home page and the Mass Schedules page (`#christmas-masses`): 24 December 11:30 PM (begins
+  with carols), 25 December 8:00 AM, 31 December 11:30 PM (begins with Benediction) and 1 January
+  8:00 AM. The section says the Masses are held at the same times in both Maharagama and
+  Boralesgamuwa, and that the usual weekday Masses will not be held on those four days
+- **Mass dates, times and notes** in `src/lib/specialMasses.ts`, in Sri Lanka time. Each Mass drops off the
+  list two hours after it starts, and the section and its hero button disappear after the last one
+  (1 January 2027, 10:00 AM)
+- **"Christmas & New Year Masses" button** in the home hero, linking to the section on the same page
+- **"Page not found" page** (`src/app/not-found.tsx`) with links to the home and Mass Schedules pages
+- **Apple touch icon** (`src/app/apple-icon.png`, 180x180, white background)
+
+### Changed
+
+- **Logo and icons** resized from the same 4000x4000, 5.7 MB image: `public/logo2.png` and
+  `src/app/icon.png` are now 192x192 (18 KB each), and `src/app/favicon.ico` is a real `.ico` file
+  with 16, 32 and 48 px versions (10 KB). The original stays in `img/logo2.png`
+- **Home hero photo** (`public/churchMaincomp.jpg`) reduced from 5472px and 1.5 MB to 2560px and
+  533 KB, and shown with the Next.js `<Image>` component instead of a CSS background, so phones
+  receive a version of about 36 to 56 KB. The original stays in `img/churchMaincomp.jpg`
+- **Home hero height** is now a minimum of one screen (`min-h-screen`) instead of exactly one, so
+  three buttons fit on small phones without the text sliding under the navigation bar
+- **Icon links** now come from the files in `src/app/`; the `icons` entry in `src/app/layout.tsx` that
+  pointed at the full-size logo is removed
+
+### Fixed
+
+- **Spelling of Boralesgamuwa** corrected everywhere on the site (Mass Schedules, Church History, footer
+  and search descriptions), which previously used two other spellings
+- **404 page** was unreadable for visitors using dark mode (white text on a near-white background)
+
+### Security
+
+- **Next.js** updated from 15.5.19 to 15.5.31, which fixes several published vulnerabilities, some
+  rated critical, including in image optimisation
+- **Other packages** updated with `npm audit fix`, including `sharp` (0.35.6) and `postcss` (8.5.35).
+  Local development now needs Node.js 20.9 or later. The three advisories `npm audit` still lists are
+  in `brace-expansion` (used by the lint tools) and the `postcss` copy bundled inside Next.js 15 (used
+  at build time); clearing the `postcss` one needs Next.js 16
+
+---
+
 ## 2026-12-23 - Church History Timeline Extended to 2006 (Dinuka Perera)
 
 _Not yet committed. Working tree changes._

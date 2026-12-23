@@ -11,10 +11,6 @@ export const metadata: Metadata = {
   title: "St. Mary's Church Maharagama - Our Lady of the Assumption Parish",
   description: "Our Lady of the Assumption Parish, Maharagama, Sri Lanka.",
   authors: [{ name: "St. Mary's Church Maharagama" }],
-  icons: {
-    icon: '/logo2.png',
-    apple: '/logo2.png',
-  },
   openGraph: {
     title: "St. Mary's Church Maharagama",
     description: "Our Lady of the Assumption Parish, Maharagama, Sri Lanka.",

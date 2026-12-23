@@ -8,13 +8,14 @@ import {
   Car,
   Info,
 } from "lucide-react";
+import SpecialMasses from "@/components/SpecialMasses";
 
 const weekdaySchedules = [
   {
     day: "Tuesday",
     time: "6:30 PM",
-    location: "Boralessgamuwa Church",
-    note: "Held at Boralessgamuwa Church",
+    location: "Boralesgamuwa Church",
+    note: "Held at Boralesgamuwa Church",
   },
   { day: "Wednesday", time: "5:00 PM", location: "St. Mary's Church" },
   {
@@ -34,7 +35,7 @@ const weekendSchedules = [
     day: "Sunday",
     time: "5:30 PM",
     language: "Bilingual",
-    note: "At Boralessgamuwa Church",
+    note: "At Boralesgamuwa Church",
   },
 ];
 
@@ -96,6 +97,8 @@ export default function MassSchedules() {
           </motion.div>
         </div>
       </section>
+
+      <SpecialMasses />
 
       <section className="py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
