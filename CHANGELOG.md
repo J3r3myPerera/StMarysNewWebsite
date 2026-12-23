@@ -8,6 +8,46 @@ all changes were authored by Dinuka Perera and merged by Jeremy Perera.
 
 ---
 
+## 2026-12-23 - Christmas Carol Service 2026 Photos (Dinuka Perera)
+
+_Not yet committed. Working tree changes._
+
+### Added
+
+- **Christmas Carol Service 2026 photos**: 29 photos from the 19 December 2026 carol service, added
+  to the existing Christmas Carol Service 2026 entry in `src/app/events/page.tsx`, alongside its
+  choir video
+- Album registered in `img/events/manifest.json`, with `DSC_8826.jpg` (the full choir) as the cover,
+  and served from `public/events/christmasCarolService_2026/`
+- Photos compressed with `sharp-cli` (1200px wide, quality 80) from 75 MB to 3.7 MB in total, every
+  file under 200 KB. File extensions changed from `.JPG` to `.jpg` to match the other albums
+
+### Changed
+
+- **Christmas Carol Service 2026** card no longer says "Photos coming soon": `comingSoon` is removed,
+  so the card shows "29 photos" and its button reads "View Video & Photos". The card image is still
+  the video poster with its play button
+
+---
+
+## 2026-12-23 - United In Christmas Get-together 2026 Album (Dinuka Perera)
+
+_Not yet committed. Working tree changes._
+
+### Added
+
+- **United In Christmas Get-together 2026** album: 89 photos from the 19 December 2026 parish
+  get-together, placed first in the `events` array in `src/app/events/page.tsx` so it leads the
+  Events Gallery, ahead of the Christmas Carol Service 2026 card, with `DSC_9223.jpg` (the lit
+  Christmas tree) as the cover
+- Album registered in `img/events/manifest.json` and served from
+  `public/events/unitedInChristmasGetTogether_2026/`
+- Photos compressed with `sharp-cli` from 102 MB to 13 MB in total, every file under 300 KB. Most
+  are 1200px wide at quality 80; six detailed photos that came out over 300 KB were redone at
+  quality 75, three of them (`DSC_9237.jpg`, `IMG_9240.jpg`, `IMG_9246.jpg`) at 1000px wide
+
+---
+
 ## 2026-12-21 - Christmas Carol Service 2026 Video (Dinuka Perera)
 
 _Not yet committed. Working tree changes._
