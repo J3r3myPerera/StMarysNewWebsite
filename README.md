@@ -13,13 +13,14 @@ A modern, responsive website for St. Mary's Church Maharagama built with Next.js
 - **Timeline History**: Church history rendered as a visual timeline (1940 → 2006) on the About page
 - **Language Chips**: Weekend mass cards display Sinhala / English / Bilingual pill badges
 - **Church Zones Grid**: 16 parish zones displayed as numbered cards (replaced table layout)
-- **Events Gallery**: Photo and video gallery page with expandable album grids, inline event videos, and a full-screen lightbox viewer with keyboard and touch/swipe navigation
+- **Events Gallery**: A shareable page for every album, with event videos and a full-screen photo viewer that supports keyboard, swipe and screen readers
+- **Link Previews**: Pages and albums show a photo, title and description when shared on WhatsApp, Facebook and similar
 - **Card-Based Contact**: Contact info, social media, and call-to-action as polished individual cards
 - **Enhanced Footer**: 4-column layout with church logo, weekend mass quick-reference, and contact details
 - **Church Logo & Favicon**: St. Mary's church logo displayed in navigation and as the browser tab favicon
 - **Mobile-First**: Fully responsive across all devices, with an animated menu (AnimatePresence) on phones and tablets below 1024px
 - **Fast Performance**: Built with Next.js for optimal performance
-- **SEO Optimized**: Proper metadata and structured content
+- **Search Engines**: Page titles and descriptions, sitemap, robots.txt, and structured data with the church's address
 
 ## Tech Stack
 
@@ -56,10 +57,11 @@ A modern, responsive website for St. Mary's Church Maharagama built with Next.js
    - Community Engagement, Pastoral Care, Easy Communication highlight cards
 
 5. **Events Gallery Page** (`/events`):
-   - Ten event albums: United In Christmas Get-together 2026 (89 photos, listed first), Christmas Carol Service 2026 (29 photos and a choir video that plays inline at 720p), 25 Years Jubilee Celebration of Fr Sanjeewa (77 photos), Church Feast 2026 - Procession (61 photos), Church Feast Holy Mass 2026 (67 photos), Church Feast Vespers 2026 (86 photos), May Feast Procession 2026 (127 photos), May Feast Mass 2026 (71 photos), Good Friday 2026 (35 photos), and Holy Saturday 2026 (84 photos)
+   - Ten event albums: United In Christmas Get-together 2026 (89 photos, listed first), Christmas Carol Service 2026 (29 photos and a choir video that plays inline at 720p), 25 Years Jubilee Celebration of Fr Sanjeewa (77 photos), Church Feast 2026 - Procession (61 photos), Church Feast Holy Mass 2026 (67 photos), Church Feast Vespers 2026 (86 photos), May Feast Procession 2026 (127 photos), May Feast Mass 2026 (71 photos), Good Friday 2026 (35 photos), and Holy Saturday 2026 (82 photos)
    - Each album shows a cover photo, date, title, and photo count
-   - "View All Photos" expands an inline grid (lazy-loaded thumbnails)
-   - Clicking any photo opens a full-screen lightbox with prev/next navigation, keyboard arrow keys, and touch/swipe gesture support
+   - Each album opens on its own page (`/events/<album>`, for example `/events/good-friday-2026`) with a grid of lazy-loaded thumbnails
+   - Clicking any photo opens a full-screen viewer with previous/next buttons, keyboard arrow keys, and swipe support
+   - Videos download only when play is pressed
 
 6. **Contact Page**:
    - Contact info (Phone, Address, Office Hours) as individual hover cards
@@ -121,7 +123,10 @@ The website uses a deep navy/blue primary palette (`blue-800` to `blue-950`) wit
 - **Church Zones Page**: `src/app/church-zones/page.tsx`
 - **Mass Schedules Page**: `src/app/mass-schedules/page.tsx`
 - **Contact Page**: `src/app/contact/page.tsx`
-- **Events Gallery Page**: `src/app/events/page.tsx`
+- **Events Gallery Page**: `src/app/events/page.tsx` (album list) and `src/app/events/[slug]/page.tsx` (album pages)
+- **Album List**: `src/lib/events.ts`
+- **Photo Viewer**: `src/components/AlbumPhotos.tsx`
+- **Site Address and Link Previews**: `src/lib/site.ts`; structured data is in `src/app/layout.tsx`
 - **Navigation**: `src/components/Navigation.tsx`
 - **Footer**: `src/components/Footer.tsx`
 - **Christmas Welcome Overlay**: `src/components/ChristmasGreeting.tsx`; the wording, candle order and animation timings all live at the top of this file
@@ -136,6 +141,7 @@ The website uses a deep navy/blue primary palette (`blue-800` to `blue-950`) wit
 - **Background**: `public/churchMaincomp.jpg` (2560px wide), hero section. Full-size original in `img/churchMaincomp.jpg`
 - **Logo & Favicon**: `public/logo2.png` (navigation and footer), and `src/app/favicon.ico`, `src/app/icon.png` and `src/app/apple-icon.png` (browser tab and home screen icons). Keep these small; the full-size original is `img/logo2.png`
 - **Priest Photo**: `priest-message.jpg`, home and about pages
+- **Link Preview Photo**: `public/og-image.jpg` (1200x630), used when a page other than an album is shared
 - **Event Videos**: `public/events/christmasCarolService_2026/` (video and poster image), used on the Events Gallery page. Encode videos to 720p H.264 MP4 with `-movflags +faststart` and keep each file under 50 MB
 - **Event Photos**: `public/events/unitedInChristmasGetTogether_2026/`, `public/events/christmasCarolService_2026/`, `public/events/FrSanjeewaMendisJubileeCelebration/`, `public/events/churchFeastProcession_2026/`, `public/events/churchFeast_2026/`, `public/events/churchFeastVespers/`, `public/events/mayFeastProcession_2026/`, `public/events/mayFeastMass_2026/`, `public/events/goodFriday_2026/`, and `public/events/holySaturday_2026/`, used on the Events Gallery page
 
@@ -144,8 +150,10 @@ To add a new event to the gallery:
 
 1. Place the source photos in `img/events/<folder-name>/`
 2. Copy them to `public/events/<folder-name>/` for the site to serve
-3. Add a new entry to the `events` array at the top of `src/app/events/page.tsx`, following the same structure as the existing entries
+3. Add a new entry to the `events` array in `src/lib/events.ts`, following the same structure as the existing entries
 4. Add a matching entry to `img/events/manifest.json`
+
+The album page, sitemap entry and link preview are created automatically. The page address comes from the folder name (`goodFriday_2026` becomes `/events/good-friday-2026`), so do not rename a folder once its album has been shared.
 
 ## Content Structure
 
@@ -156,7 +164,7 @@ To add a new event to the gallery:
 - **Mass Schedules**: Christmas and New Year Masses, weekday, weekend (with language), special services, and important info
 - **Contact**: Phone, address, office hours, Facebook, YouTube, and Google Maps
 - **Christmas Greeting**: Advent wreath welcome overlay on the home page with "Wishing you a Blessed Christmas" and Isaiah 9:2
-- **Events Gallery**: United In Christmas Get-together 2026 (89 photos), Christmas Carol Service 2026 (29 photos and a video), 25 Years Jubilee Celebration of Fr Sanjeewa (77 photos), Church Feast 2026 - Procession (61 photos), Church Feast Holy Mass 2026 (67 photos), Church Feast Vespers 2026 (86 photos), May Feast Procession 2026 (127 photos), May Feast Mass 2026 (71 photos), Good Friday 2026 (35 photos), Holy Saturday 2026 (84 photos)
+- **Events Gallery**: United In Christmas Get-together 2026 (89 photos), Christmas Carol Service 2026 (29 photos and a video), 25 Years Jubilee Celebration of Fr Sanjeewa (77 photos), Church Feast 2026 - Procession (61 photos), Church Feast Holy Mass 2026 (67 photos), Church Feast Vespers 2026 (86 photos), May Feast Procession 2026 (127 photos), May Feast Mass 2026 (71 photos), Good Friday 2026 (35 photos), Holy Saturday 2026 (82 photos)
 
 ## Deployment
 
@@ -177,6 +185,13 @@ For questions about the website or church information:
 ## Recent Updates
 
 A full, dated history of every change is kept in [CHANGELOG.md](./CHANGELOG.md).
+
+### December 2026: Album Pages, Photo Viewer and Link Previews
+- **A page for every album**, such as `/events/good-friday-2026`, so albums can be shared as links
+- **Link previews**: shared links show the album cover or a photo of the church
+- **Better photo viewer**: the page behind stays still, keyboard and screen reader support, and faster moves between photos
+- **Carol service video** downloads only when play is pressed
+- **Search engines**: `sitemap.xml`, `robots.txt` and structured data with the church's address
 
 ### December 2026: Tablet Menu, Timeline, Text Contrast and Mobile Layout Fixes
 - **Tablet menu**: the menu button is used below 1024px, so links no longer wrap or get cut off

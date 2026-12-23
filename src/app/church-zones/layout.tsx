@@ -1,14 +1,11 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/site';
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Church Zones | St. Mary's Church Maharagama",
-  description: "Parish zones and coordinators for St. Mary's Church Maharagama.",
-  openGraph: {
-    title: "Church Zones | St. Mary's Church Maharagama",
-    description: "Parish zones and coordinators for St. Mary's Church Maharagama.",
-    type: 'website',
-  },
-};
+  description:
+    "Parish zones and coordinators for St. Mary's Church Maharagama.",
+  path: '/church-zones',
+});
 
 export default function ChurchZonesLayout({ children }: { children: React.ReactNode }) {
   return children;
