@@ -9,7 +9,7 @@ A modern, responsive website for St. Mary's Church Maharagama built with Next.js
 - **Full-Screen Hero**: Immersive church background image with multi-layer gradient overlay, amber eyebrow label, two CTAs, and a bouncing scroll indicator
 - **Two-Column Layout**: Church history and feature cards side by side with hover lift effects
 - **Parish Priest Section**: Glassmorphism card with decorative quote mark, message, and priest photo
-- **Timeline History**: Church history rendered as a visual timeline (1940 → 1981) on the About page
+- **Timeline History**: Church history rendered as a visual timeline (1940 → 2006) on the About page
 - **Language Chips**: Weekend mass cards display Sinhala / English / Bilingual pill badges
 - **Church Zones Grid**: 16 parish zones displayed as numbered cards (replaced table layout)
 - **Events Gallery**: Photo and video gallery page with expandable album grids, inline event videos, and a full-screen lightbox viewer with keyboard and touch/swipe navigation
@@ -38,7 +38,7 @@ A modern, responsive website for St. Mary's Church Maharagama built with Next.js
    - Parish Priest Message: Glassmorphism dark-blue card with decorative quote mark and priest photo side-by-side
 
 2. **Church History Page**:
-   - Visual timeline of church history: 1940, 1953, 1955, 1981, alternating left/right cards on a vertical line
+   - Visual timeline of church history: 1940, 1953, 1955, 1956, 1958, 1974, 1981, 1996, 2002, 2004, 2006, alternating left/right cards on a vertical line, with a source credit below
    - Parish priest message in a full-width glassmorphism card
 
 3. **Mass Schedules Page**:
@@ -141,7 +141,7 @@ To add a new event to the gallery:
 
 ## Content Structure
 
-- **Church History**: Visual timeline from 1940–1981 (Fr. Dabrera, Fr. Raymen, Fr. Fernando)
+- **Church History**: Visual timeline from 1940–2006 (Fr. Dabrera, Fr. Raymen, Fr. Don Sylvester, Fr. Fernando, Fr. Jayananda, Fr. Nonis)
 - **Parish Priest**: Rev. Fr. Sudath Gunetilleke with personal welcome message
 - **Feature Cards**: Worship, Our Invitation, and Education
 - **Church Zones**: 16 parish zones (Church Garden, Highlevel Road, Temple Road, Dambahena, Pamunuwa, Janatha Mawatha, Pathiragoda, Navinna, Wattegedera, Alhena, Ambagahapura I & II, Ambillawatta, Godigamuwa, Arawwala I & II)
@@ -169,6 +169,10 @@ For questions about the website or church information:
 ## Recent Updates
 
 A full, dated history of every change is kept in [CHANGELOG.md](./CHANGELOG.md).
+
+### December 2026: Church History Timeline Extended to 2006
+- **Church History page**: seven new timeline entries (1956, 1958, 1974, 1996, 2002, 2004, 2006) and a fuller 1940 entry, taken from Mr. Norbert Manatunga's August 2006 Silver Jubilee article, which is credited below the timeline
+- **Home page**: the Church History excerpt now mentions Maharagama becoming a Parish in 1996
 
 ### December 2026: Christmas Carol Service 2026 Photos
 - **Christmas Carol Service 2026** card completed: 29 photos from the 19 December 2026 service now sit alongside the choir video, replacing "Photos coming soon"

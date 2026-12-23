@@ -105,6 +105,9 @@ export default function Home() {
                 <p>
                   The first Parish chapel in Maharagama was built by the late Rev. Fr. Charles Raymen (O.M.I.) in 1955. From that year the annual Church feast of the Assumption had been regularly celebrated.
                 </p>
+                <p>
+                  In the year 1996 Maharagama was declared a new Parish under Rev. Fr. Anton Jayananda. By the Silver Jubilee of the church in 2006, the Parish had grown to more than 550 families.
+                </p>
               </div>
 
               <Link

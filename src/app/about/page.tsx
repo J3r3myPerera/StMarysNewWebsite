@@ -6,7 +6,7 @@ const timeline = [
   {
     year: '1940',
     title: 'Chapel at Wattegedera',
-    desc: 'Rev. Fr. Zacharius Dabrera (O.M.I.) established a small chapel in Wattegedera, close to the railway line, celebrating Mass once a month for the few Catholics in the area.',
+    desc: 'Rev. Fr. Zacharius Dabrera (O.M.I.) put up a small chapel on Church land in Wattegedera, close to the railway line. He said Mass there once a month for the few Catholics in the area, and used the hall as a private English school for poor children. When the land was later sold because of its unsuitable location, he continued to celebrate monthly Mass in several Catholic homes.',
   },
   {
     year: '1953',
@@ -19,9 +19,44 @@ const timeline = [
     desc: 'Rev. Fr. Charles Raymen (O.M.I.) built the first Parish chapel in Maharagama. The annual Church feast of the Assumption was first celebrated and continues to this day.',
   },
   {
+    year: '1956',
+    title: 'Fr. Don Sylvester at Pannipitiya',
+    desc: 'Rev. Fr. Don Sylvester came to Pannipitiya as its first resident priest. He renovated the Maharagama chapel and worked hard to develop the area, which also included Boralasgamuwa. When the Government considered acquiring part of the Church land for the Training College, he settled Catholic families on it and prevented the move. Frs. Ediriwickrama and Boniface Mendis later served Maharagama from Pannipitiya.',
+  },
+  {
+    year: '1958',
+    title: 'Beginnings of St. Mary\'s School',
+    desc: 'The A.C. convent in Maharagama started nursery classes under Rev. Srs. Olivia and Clotilda. From these beginnings grew St. Mary\'s School, which by 2006 offered classes up to A/Level.',
+  },
+  {
+    year: '1974',
+    title: 'Arrival of Fr. Francis Fernando',
+    desc: 'Rev. Fr. Francis Fernando became Parish Priest of Pannipitiya, bringing a spiritual awakening among the faithful of Maharagama and Boralasgamuwa. His primary concern was to build a church for the rapidly growing Catholic population. In Boralasgamuwa, Sunday Mass was then celebrated in a private home, and later in the community hall.',
+  },
+  {
     year: '1981',
     title: 'Church Blessed',
-    desc: 'The Church dedicated to Our Lady of the Assumption, the vision of Rev. Fr. Francis Fernando, was blessed by Auxiliary Bishop Rt. Rev. Dr Oswald Gomis on 16th August 1981.',
+    desc: 'The Church dedicated to Our Lady of the Assumption (St. Mary\'s Church), the vision of Rev. Fr. Francis Fernando, was blessed by Auxiliary Bishop Rt. Rev. Dr Oswald Gomis on 16th August 1981. It was a dream come true after many challenges and hardships, faced with courage and sacrifice.',
+  },
+  {
+    year: '1996',
+    title: 'Maharagama Becomes a Parish',
+    desc: 'Maharagama was declared a new Parish under Rev. Fr. Anton Jayananda.',
+  },
+  {
+    year: '2002',
+    title: 'Fr. Claude Nonis and a Growing Parish',
+    desc: 'Rev. Fr. Claude Nonis succeeded Fr. Jayananda. By 2006 he had enlarged the two transepts of the church to hold a growing congregation, replaced the small mission house with a spacious building, and landscaped the church garden. He also encouraged weekly prayer meetings, Holy Hour devotions, Scripture study and parish associations for children, youth and parents.',
+  },
+  {
+    year: '2004',
+    title: 'St. Anthony\'s Church, Boralasgamuwa',
+    desc: 'The church in Boralasgamuwa, dedicated to St. Anthony, was completed under Fr. Claude Nonis with the dedication and sacrifice of the Catholics there. It was blessed by the Archbishop, Most Rev. Dr. Oswald Gomis, on 27th June 2004.',
+  },
+  {
+    year: '2006',
+    title: 'Silver Jubilee',
+    desc: 'The church reached its 25th year, with a Jubilee Mass and procession arranged for Sunday, 20th August 2006, and Archbishop Emeritus Most Rev. Dr. Nicholas Marcus Fernando to preside. By then the Parish, including Boralasgamuwa, had grown to more than 550 families, and its weekly ministry to patients at the Cancer Hospital had been extended to Sri Jayewardenapura Hospital.',
   },
 ];
 
@@ -72,7 +107,7 @@ export default function About() {
                   key={item.year}
                   initial={{ opacity: 0, y: 24 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.7, delay: index * 0.1 }}
+                  transition={{ duration: 0.7, delay: 0.1 }}
                   viewport={{ once: true }}
                   className={`relative flex items-start gap-8 ${
                     index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'
@@ -101,6 +136,10 @@ export default function About() {
               ))}
             </div>
           </div>
+
+          <p className="mt-16 text-center text-sm text-gray-500 leading-relaxed">
+            Based on &ldquo;25 Gracious Years of Spiritual Accomplishments&rdquo; by Mr. Norbert Manatunga, written for the Silver Jubilee of St. Mary&apos;s Church, August 2006.
+          </p>
         </div>
       </section>
 
