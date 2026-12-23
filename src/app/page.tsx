@@ -97,8 +97,8 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-16 items-start">
             <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
               viewport={{ once: true }}
             >
@@ -156,8 +156,8 @@ export default function Home() {
               ].map(({ icon: Icon, title, desc, delay, gradient }) => (
                 <motion.div
                   key={title}
-                  initial={{ opacity: 0, x: 20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.7, delay }}
                   viewport={{ once: true }}
                   className="flex items-start gap-5 p-6 rounded-2xl border border-gray-100 bg-gray-50 hover:bg-white hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300"
@@ -227,7 +227,7 @@ export default function Home() {
                 <div className="mt-8 pt-6 border-t border-white/20">
                   <p className="text-blue-200 text-sm mb-1">In Christ&apos;s love and Mary&apos;s care,</p>
                   <p className="text-white font-bold text-lg">Rev. Fr. Sudath Gunetilleke</p>
-                  <p className="text-blue-300 text-sm">Parish Priest · St. Mary&apos;s Parish, Maharagama</p>
+                  <p className="text-blue-200 text-sm">Parish Priest · St. Mary&apos;s Parish, Maharagama</p>
                 </div>
               </div>
 

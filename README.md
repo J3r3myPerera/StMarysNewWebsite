@@ -17,7 +17,7 @@ A modern, responsive website for St. Mary's Church Maharagama built with Next.js
 - **Card-Based Contact**: Contact info, social media, and call-to-action as polished individual cards
 - **Enhanced Footer**: 4-column layout with church logo, weekend mass quick-reference, and contact details
 - **Church Logo & Favicon**: St. Mary's church logo displayed in navigation and as the browser tab favicon
-- **Mobile-First**: Fully responsive across all devices with animated mobile menu (AnimatePresence)
+- **Mobile-First**: Fully responsive across all devices, with an animated menu (AnimatePresence) on phones and tablets below 1024px
 - **Fast Performance**: Built with Next.js for optimal performance
 - **SEO Optimized**: Proper metadata and structured content
 
@@ -40,7 +40,7 @@ A modern, responsive website for St. Mary's Church Maharagama built with Next.js
    - Parish Priest Message: Glassmorphism dark-blue card with decorative quote mark and priest photo side-by-side
 
 2. **Church History Page**:
-   - Visual timeline of church history: 1940, 1953, 1955, 1956, 1958, 1974, 1981, 1996, 2002, 2004, 2006, alternating left/right cards on a vertical line, with a source credit below
+   - Visual timeline of church history: 1940, 1953, 1955, 1956, 1958, 1974, 1981, 1996, 2002, 2004, 2006, alternating left/right cards either side of a centre line that carries the year badges, with a source credit below
    - Parish priest message in a full-width glassmorphism card
 
 3. **Mass Schedules Page**:
@@ -113,7 +113,7 @@ npm run dev
 ## Customization
 
 ### Colors
-The website uses a deep navy/blue primary palette (`blue-800` to `blue-950`) with amber/gold accents (`amber-300`–`amber-400`) for highlights, eyebrow labels, active nav indicators, and CTA buttons. Colors can be customized in `tailwind.config.ts`.
+The website uses a deep navy/blue primary palette (`blue-800` to `blue-950`) with amber/gold accents (`amber-300`–`amber-400`) for highlights, eyebrow labels, active nav indicators, and CTA buttons. Colors can be customized in `tailwind.config.ts`. For readable text on white or light backgrounds use `gray-500` or darker and `amber-700`; `gray-400` and lighter are for dark backgrounds only.
 
 ### Content
 - **Home Page**: `src/app/page.tsx`
@@ -177,6 +177,13 @@ For questions about the website or church information:
 ## Recent Updates
 
 A full, dated history of every change is kept in [CHANGELOG.md](./CHANGELOG.md).
+
+### December 2026: Tablet Menu, Timeline, Text Contrast and Mobile Layout Fixes
+- **Tablet menu**: the menu button is used below 1024px, so links no longer wrap or get cut off
+- **Church History timeline**: year badges sit on the centre line on desktop
+- **Easier to read**: darker greys and labels across the site, meeting the 4.5:1 contrast minimum
+- **Consistent navy**: page headers and dark panels no longer fade into a purple-blue
+- **No more sideways scrolling** on phones
 
 ### December 2026: Christmas and New Year Masses, Security Update and Faster Images
 - **Christmas & New Year Masses** on the home and Mass Schedules pages: 24 December 11:30 PM (begins with carols), 25 December 8:00 AM, 31 December 11:30 PM (begins with Benediction) and 1 January 8:00 AM, in both Maharagama and Boralesgamuwa. The usual weekday Masses are not held on those days. A home hero button links to them, and they disappear on their own once they are over

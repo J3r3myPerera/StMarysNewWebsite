@@ -74,7 +74,7 @@ export default function ChurchZones() {
           >
             <div className="flex items-center justify-center gap-3 mb-3">
               <span className="h-px w-8 bg-amber-400" />
-              <span className="text-amber-600 text-sm font-semibold tracking-widest uppercase">16 Zones</span>
+              <span className="text-amber-700 text-sm font-semibold tracking-widest uppercase">16 Zones</span>
               <span className="h-px w-8 bg-amber-400" />
             </div>
             <h2 className="text-4xl font-bold text-blue-900">Parish Zones &amp; Coordinators</h2>
@@ -93,7 +93,7 @@ export default function ChurchZones() {
                 <div className="h-1.5 bg-gradient-to-r from-blue-700 to-blue-900" />
                 <div className="p-5">
                   <div className="flex items-start justify-between mb-3">
-                    <span className="text-xs font-bold text-blue-400 bg-blue-50 px-2 py-0.5 rounded-md">
+                    <span className="text-xs font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-md">
                       Zone {String(index + 1).padStart(2, '0')}
                     </span>
                   </div>
@@ -109,7 +109,7 @@ export default function ChurchZones() {
                         <Users className="w-3.5 h-3.5 text-white" />
                       </div>
                       <div>
-                        <p className="text-[10px] text-gray-400 font-semibold uppercase tracking-wide">Coordinator</p>
+                        <p className="text-[10px] text-gray-500 font-semibold uppercase tracking-wide">Coordinator</p>
                         <p className="text-sm text-gray-700 font-medium leading-tight">{item.coordinator}</p>
                       </div>
                     </div>
@@ -136,7 +136,7 @@ export default function ChurchZones() {
             <h3 className="text-2xl font-bold mb-2">For Further Clarifications</h3>
             <p className="text-blue-200 mb-5">Please contact the Parish Secretary:</p>
             <p className="text-2xl font-bold text-amber-300">Mrs. Priyanka Perera</p>
-            <p className="text-blue-300 text-sm mt-1">Parish Secretary · St. Mary&apos;s Church, Maharagama</p>
+            <p className="text-blue-200 text-sm mt-1">Parish Secretary · St. Mary&apos;s Church, Maharagama</p>
           </motion.div>
         </div>
       </section>

@@ -49,8 +49,8 @@ export default function Contact() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12">
             <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
               viewport={{ once: true }}
             >
@@ -66,7 +66,7 @@ export default function Contact() {
                       <Icon className="w-5 h-5 text-white" />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-0.5">{label}</p>
+                      <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-0.5">{label}</p>
                       {href ? (
                         <a href={href} className="text-blue-900 font-semibold hover:text-blue-600 transition-colors">
                           {value}
@@ -82,13 +82,13 @@ export default function Contact() {
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
               viewport={{ once: true }}
               className="flex flex-col gap-6"
             >
-              <div className="bg-gray-50 border border-gray-100 rounded-3xl p-8 flex-1">
+              <div className="bg-gray-50 border border-gray-100 rounded-3xl p-6 sm:p-8 flex-1">
                 <h3 className="text-2xl font-bold text-blue-900 mb-6">Follow Us</h3>
 
                 <div className="space-y-3">
@@ -101,11 +101,11 @@ export default function Contact() {
                     <div className="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center flex-shrink-0">
                       <Facebook className="w-5 h-5" />
                     </div>
-                    <div className="flex-1">
+                    <div className="flex-1 min-w-0">
                       <p className="font-semibold text-sm">Follow on Facebook</p>
                       <p className="text-blue-200 text-xs">St. Mary&apos;s Church Maharagama</p>
                     </div>
-                    <ExternalLink className="w-4 h-4 text-blue-300 group-hover:text-white transition-colors" />
+                    <ExternalLink className="w-4 h-4 flex-shrink-0 text-blue-300 group-hover:text-white transition-colors" />
                   </a>
 
                   <a
@@ -117,11 +117,11 @@ export default function Contact() {
                     <div className="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center flex-shrink-0">
                       <Youtube className="w-5 h-5" />
                     </div>
-                    <div className="flex-1">
+                    <div className="flex-1 min-w-0">
                       <p className="font-semibold text-sm">Subscribe on YouTube</p>
-                      <p className="text-red-200 text-xs">@st.maryschurchmaharagama</p>
+                      <p className="text-white text-xs">@st.maryschurch<wbr />maharagama</p>
                     </div>
-                    <ExternalLink className="w-4 h-4 text-red-300 group-hover:text-white transition-colors" />
+                    <ExternalLink className="w-4 h-4 flex-shrink-0 text-red-300 group-hover:text-white transition-colors" />
                   </a>
                 </div>
               </div>

@@ -57,7 +57,7 @@ export default function Navigation() {
               </h1>
               <p
                 className={`text-xs tracking-wide transition-colors duration-300 ${
-                  transparent ? 'text-blue-100' : 'text-blue-500'
+                  transparent ? 'text-blue-100' : 'text-blue-600'
                 }`}
               >
                 Maharagama
@@ -65,7 +65,7 @@ export default function Navigation() {
             </div>
           </Link>
 
-          <div className="hidden md:flex items-center space-x-1">
+          <div className="hidden lg:flex items-center space-x-1">
             {navItems.map((item) => (
               <Link
                 key={item.name}
@@ -95,7 +95,7 @@ export default function Navigation() {
 
           <button
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className={`md:hidden p-2 rounded-lg transition-colors ${
+            className={`lg:hidden p-2 rounded-lg transition-colors ${
               transparent
                 ? 'text-white hover:bg-white/10'
                 : 'text-gray-700 hover:bg-blue-50'
@@ -114,7 +114,7 @@ export default function Navigation() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.2, ease: 'easeInOut' }}
-            className="md:hidden overflow-hidden bg-white border-t border-blue-100 shadow-lg"
+            className="lg:hidden overflow-hidden bg-white border-t border-blue-100 shadow-lg"
           >
             <div className="px-4 py-3 space-y-1">
               {navItems.map((item) => (

@@ -111,7 +111,7 @@ export default function MassSchedules() {
           >
             <div className="flex items-center justify-center gap-3 mb-3">
               <span className="h-px w-8 bg-amber-400" />
-              <span className="text-amber-600 text-sm font-semibold tracking-widest uppercase">
+              <span className="text-amber-700 text-sm font-semibold tracking-widest uppercase">
                 Mon – Fri
               </span>
               <span className="h-px w-8 bg-amber-400" />
@@ -146,7 +146,7 @@ export default function MassSchedules() {
                     {s.location}
                   </p>
                   {s.note && (
-                    <p className="text-xs text-gray-400 mt-2 italic">
+                    <p className="text-xs text-gray-500 mt-2 italic">
                       {s.note}
                     </p>
                   )}
@@ -168,7 +168,7 @@ export default function MassSchedules() {
           >
             <div className="flex items-center justify-center gap-3 mb-3">
               <span className="h-px w-8 bg-amber-400" />
-              <span className="text-amber-600 text-sm font-semibold tracking-widest uppercase">
+              <span className="text-amber-700 text-sm font-semibold tracking-widest uppercase">
                 Sat & Sun
               </span>
               <span className="h-px w-8 bg-amber-400" />
@@ -203,7 +203,7 @@ export default function MassSchedules() {
                     {s.language}
                   </span>
                   {s.note && (
-                    <p className="text-xs text-gray-400 mt-2 italic">
+                    <p className="text-xs text-gray-500 mt-2 italic">
                       {s.note}
                     </p>
                   )}

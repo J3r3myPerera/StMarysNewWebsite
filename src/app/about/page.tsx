@@ -99,7 +99,7 @@ export default function About() {
           </motion.div>
 
           <div className="relative">
-            <div className="absolute left-8 md:left-1/2 top-0 bottom-0 w-px bg-blue-100 md:-translate-x-px" />
+            <div className="absolute left-8 md:left-1/2 top-0 bottom-0 w-px -translate-x-1/2 bg-blue-200" />
 
             <div className="space-y-12">
               {timeline.map((item, index) => (
@@ -109,29 +109,25 @@ export default function About() {
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.7, delay: 0.1 }}
                   viewport={{ once: true }}
-                  className={`relative flex items-start gap-8 ${
+                  className={`relative flex items-start gap-4 md:gap-8 ${
                     index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'
                   }`}
                 >
-                  <div className="relative flex-shrink-0 z-10 w-16 flex justify-center">
+                  <div className="relative flex-shrink-0 z-10 w-16 flex justify-center md:order-2">
                     <div className="w-14 h-14 bg-gradient-to-br from-blue-700 to-blue-900 rounded-2xl flex flex-col items-center justify-center shadow-lg text-white">
                       <span className="text-xs font-semibold leading-none text-blue-200">AD</span>
                       <span className="text-sm font-bold leading-none">{item.year}</span>
                     </div>
                   </div>
 
-                  <div
-                    className={`flex-1 ${
-                      index % 2 === 0 ? 'md:pr-16' : 'md:pl-16'
-                    }`}
-                  >
-                    <div className="bg-gray-50 rounded-2xl p-6 border border-gray-100 hover:shadow-md transition-shadow">
+                  <div className="flex-1 min-w-0 md:order-1">
+                    <div className="bg-gray-50 rounded-2xl p-5 md:p-6 border border-gray-100 hover:shadow-md transition-shadow break-words">
                       <h3 className="text-xl font-bold text-blue-900 mb-2">{item.title}</h3>
                       <p className="text-gray-600 leading-relaxed">{item.desc}</p>
                     </div>
                   </div>
 
-                  <div className="hidden md:block flex-1" />
+                  <div className="hidden md:block flex-1 md:order-3" />
                 </motion.div>
               ))}
             </div>
@@ -190,7 +186,7 @@ export default function About() {
             <div className="mt-8 pt-6 border-t border-white/20">
               <p className="text-blue-200 text-sm mb-1">In Christ&apos;s love and Mary&apos;s care,</p>
               <p className="text-white font-bold text-xl">Rev. Fr. Sudath Gunetilleke</p>
-              <p className="text-blue-300 text-sm mt-0.5">Parish Priest · St. Mary&apos;s Parish, Maharagama</p>
+              <p className="text-blue-200 text-sm mt-0.5">Parish Priest · St. Mary&apos;s Parish, Maharagama</p>
             </div>
           </motion.div>
         </div>

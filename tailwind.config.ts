@@ -21,6 +21,7 @@ const config: Config = {
           700: '#334e68',
           800: '#243b53',
           900: '#102a43',
+          950: '#0a1c2e',
         },
         // Gold/amber for church accents
         gold: {
@@ -48,16 +49,17 @@ const config: Config = {
           800: '#846358',
           900: '#43302b',
         },
-        // Traditional grays
+        // Traditional grays. 500 and darker are readable as text on white and gray-50;
+        // 400 and lighter are for text on dark backgrounds only
         gray: {
           50: '#f8f9fa',
           100: '#f1f3f4',
           200: '#e8eaed',
           300: '#dadce0',
           400: '#bdc1c6',
-          500: '#9aa0a6',
-          600: '#80868b',
-          700: '#5f6368',
+          500: '#5f6368',
+          600: '#4f5357',
+          700: '#45494d',
           800: '#3c4043',
           900: '#202124',
         }
