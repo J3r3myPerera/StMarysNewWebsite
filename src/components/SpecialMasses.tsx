@@ -8,13 +8,27 @@ import {
   upcomingMasses,
 } from '@/lib/specialMasses';
 
-export const SPECIAL_MASSES_ID = 'christmas-masses';
+const SPECIAL_MASSES_ID = 'christmas-masses';
 
 /** The full list is in the prerendered HTML; past Masses are removed on the visitor's clock. */
-export function useUpcomingMasses() {
+function useUpcomingMasses() {
   const [masses, setMasses] = useState(specialMasses);
   useEffect(() => setMasses(upcomingMasses(Date.now())), []);
   return masses;
+}
+
+/** Home hero button that jumps to the section below. */
+export function SpecialMassesLink() {
+  if (useUpcomingMasses().length === 0) return null;
+
+  return (
+    <a
+      href={`#${SPECIAL_MASSES_ID}`}
+      className="bg-white text-blue-900 px-8 py-3.5 rounded-xl font-semibold text-sm tracking-wide hover:bg-amber-50 transition-all duration-200 shadow-lg hover:shadow-xl hover:-translate-y-0.5"
+    >
+      Christmas &amp; New Year Masses
+    </a>
+  );
 }
 
 export default function SpecialMasses() {

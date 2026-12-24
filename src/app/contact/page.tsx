@@ -1,28 +1,35 @@
-'use client';
-
-import { motion } from 'framer-motion';
 import { Phone, MapPin, Clock, Facebook, Youtube, ExternalLink } from 'lucide-react';
+import {
+  COUNTRY,
+  FACEBOOK_URL,
+  OFFICE_HOURS,
+  PHONE,
+  PHONE_LINK,
+  STREET,
+  TOWN,
+  YOUTUBE_URL,
+} from '@/lib/parish';
 
 const contactCards = [
   {
     icon: Phone,
     label: 'Phone',
-    value: '+94 112843561',
+    value: PHONE,
     sub: 'Call us during office hours',
-    href: 'tel:+94112843561',
+    href: PHONE_LINK,
   },
   {
     icon: MapPin,
     label: 'Address',
-    value: "St. Mary's Church, Church Garden's, Mahamegawatte, Maharagama",
-    sub: 'Sri Lanka',
+    value: `St. Mary's Church, ${STREET}, ${TOWN}`,
+    sub: COUNTRY,
     href: null,
   },
   {
     icon: Clock,
     label: 'Office Hours',
-    value: 'Mon – Fri: 8:00 AM – 5:00 PM',
-    sub: 'Sat: 8:00 AM – 12:00 PM · Closed Sun (except Mass)',
+    value: OFFICE_HOURS.weekdays,
+    sub: `${OFFICE_HOURS.saturday} · Closed Sun (except Mass)`,
     href: null,
   },
 ];
@@ -36,32 +43,24 @@ export default function Contact() {
           style={{ backgroundImage: 'radial-gradient(circle, white 1px, transparent 1px)', backgroundSize: '40px 40px' }}
         />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
+          <div>
             <h1 className="text-5xl md:text-6xl font-bold mb-6">Contact Us</h1>
             <p className="text-xl text-blue-100 max-w-2xl mx-auto">
-              St. Mary&apos;s Church, Church Garden&apos;s, Mahamegawatte, Maharagama
+              St. Mary&apos;s Church, {STREET}, {TOWN}
             </p>
-          </motion.div>
+          </div>
         </div>
       </section>
 
       <section className="py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-              viewport={{ once: true }}
-            >
+            <div>
               <h2 className="text-4xl font-bold text-blue-900 mb-8">St. Mary&apos;s Church</h2>
 
               <div className="space-y-5">
                 {contactCards.map(({ icon: Icon, label, value, sub, href }) => (
-                  <div
-                    key={label}
-                    className="flex items-start gap-5 p-5 rounded-2xl border border-gray-100 bg-gray-50 hover:bg-white hover:shadow-md transition-all duration-300"
-                  >
+                  <div key={label} className="flex items-start gap-5 p-5 rounded-2xl border border-gray-100 bg-gray-50 hover:bg-white hover:shadow-md transition-all duration-300">
                     <div className="w-11 h-11 bg-gradient-to-br from-blue-700 to-blue-900 rounded-xl flex items-center justify-center flex-shrink-0 shadow-md">
                       <Icon className="w-5 h-5 text-white" />
                     </div>
@@ -79,21 +78,15 @@ export default function Contact() {
                   </div>
                 ))}
               </div>
-            </motion.div>
+            </div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-              viewport={{ once: true }}
-              className="flex flex-col gap-6"
-            >
+            <div className="flex flex-col gap-6">
               <div className="bg-gray-50 border border-gray-100 rounded-3xl p-6 sm:p-8 flex-1">
                 <h3 className="text-2xl font-bold text-blue-900 mb-6">Follow Us</h3>
 
                 <div className="space-y-3">
                   <a
-                    href="https://web.facebook.com/profile.php?id=61577346539650"
+                    href={FACEBOOK_URL}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-4 p-4 bg-blue-700 hover:bg-blue-800 rounded-2xl text-white transition-colors group"
@@ -109,7 +102,7 @@ export default function Contact() {
                   </a>
 
                   <a
-                    href="https://youtube.com/@st.maryschurchmaharagama?si=O9pld9_H5s1-RZO1"
+                    href={YOUTUBE_URL}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-4 p-4 bg-red-600 hover:bg-red-700 rounded-2xl text-white transition-colors group"
@@ -129,39 +122,27 @@ export default function Contact() {
               <div className="bg-gradient-to-br from-blue-900 to-blue-950 rounded-3xl p-7 text-white text-center">
                 <Phone className="w-8 h-8 text-amber-400 mx-auto mb-3" />
                 <p className="text-blue-200 text-sm mb-1">Questions? Give us a call</p>
-                <p className="text-2xl font-bold mb-4">+94 112843561</p>
+                <p className="text-2xl font-bold mb-4">{PHONE}</p>
                 <a
-                  href="tel:+94112843561"
+                  href={PHONE_LINK}
                   className="inline-block bg-amber-400 text-blue-950 px-6 py-2.5 rounded-xl font-bold text-sm hover:bg-amber-300 transition-colors"
                 >
                   Call Us Now
                 </a>
               </div>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
 
       <section className="py-24 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-            viewport={{ once: true }}
-            className="text-center mb-12"
-          >
+          <div className="text-center mb-12">
             <h2 className="text-4xl font-bold text-blue-900">Find Us</h2>
-            <p className="text-gray-500 mt-3">Church Garden&apos;s, Mahamegawatte, Maharagama, Sri Lanka</p>
-          </motion.div>
+            <p className="text-gray-500 mt-3">{STREET}, {TOWN}, {COUNTRY}</p>
+          </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            viewport={{ once: true }}
-            className="rounded-3xl overflow-hidden shadow-xl border border-gray-100"
-          >
+          <div className="rounded-3xl overflow-hidden shadow-xl border border-gray-100">
             <div className="w-full h-[450px]">
               <iframe
                 src="https://www.google.com/maps?q=St.+Mary's+Church,+Church+Gardens,+Mahamegawatte,+Maharagama,+Sri+Lanka&t=&z=17&ie=UTF8&iwloc=&output=embed"
@@ -178,7 +159,7 @@ export default function Contact() {
               <div className="flex items-center gap-2">
                 <MapPin className="w-4 h-4 text-blue-600 flex-shrink-0" />
                 <p className="text-gray-700 text-sm">
-                  St. Mary&apos;s Church, Church Garden&apos;s, Mahamegawatte, Maharagama, Sri Lanka
+                  St. Mary&apos;s Church, {STREET}, {TOWN}, {COUNTRY}
                 </p>
               </div>
               <a
@@ -191,21 +172,15 @@ export default function Contact() {
                 Open in Google Maps
               </a>
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
       <section className="py-24 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-            viewport={{ once: true }}
-            className="text-center mb-12"
-          >
+          <div className="text-center mb-12">
             <h2 className="text-4xl font-bold text-blue-900">Visiting Our Church</h2>
-          </motion.div>
+          </div>
 
           <div className="grid md:grid-cols-2 gap-6">
             {[
@@ -229,15 +204,8 @@ export default function Contact() {
                   'Clear signage from main roads',
                 ],
               },
-            ].map(({ title, items }, i) => (
-              <motion.div
-                key={title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: i * 0.15 }}
-                viewport={{ once: true }}
-                className="bg-blue-50 border border-blue-100 rounded-2xl p-6"
-              >
+            ].map(({ title, items }) => (
+              <div key={title} className="bg-blue-50 border border-blue-100 rounded-2xl p-6">
                 <h3 className="text-lg font-bold text-blue-900 mb-4">{title}</h3>
                 <ul className="space-y-2.5">
                   {items.map((item) => (
@@ -247,7 +215,7 @@ export default function Contact() {
                     </li>
                   ))}
                 </ul>
-              </motion.div>
+              </div>
             ))}
           </div>
 

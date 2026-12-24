@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ChevronRight, Images, Play, Video } from 'lucide-react';
-import { albumFile, albumSlug, events } from '@/lib/events';
+import { albumDate, albumFile, albumSlug, events } from '@/lib/events';
 import { pageMetadata } from '@/lib/site';
 
 export const metadata = pageMetadata({
@@ -55,7 +55,7 @@ export default function EventsPage() {
                 </div>
 
                 <div className="p-8">
-                  <p className="text-amber-700 text-sm font-semibold tracking-widest uppercase mb-2">{album.date}</p>
+                  <p className="text-amber-700 text-sm font-semibold tracking-widest uppercase mb-2">{albumDate(album)}</p>
                   <h2 className="text-3xl font-bold text-blue-900 mb-3">
                     {published ? (
                       // The link covers the whole card

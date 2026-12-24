@@ -5,7 +5,6 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { navItems } from '@/lib/nav';
 
 export default function Navigation() {
@@ -82,8 +81,7 @@ export default function Navigation() {
               >
                 {item.name}
                 {isActive(item.href) && (
-                  <motion.span
-                    layoutId="nav-active-bar"
+                  <span
                     className={`absolute bottom-0.5 left-4 right-4 h-0.5 rounded-full ${
                       transparent ? 'bg-amber-400' : 'bg-blue-600'
                     }`}
@@ -101,40 +99,33 @@ export default function Navigation() {
                 : 'text-gray-700 hover:bg-blue-50'
             }`}
             aria-label="Toggle menu"
+            aria-expanded={isMenuOpen}
           >
             {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
       </div>
 
-      <AnimatePresence>
-        {isMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.2, ease: 'easeInOut' }}
-            className="lg:hidden overflow-hidden bg-white border-t border-blue-100 shadow-lg"
-          >
-            <div className="px-4 py-3 space-y-1">
-              {navItems.map((item) => (
-                <Link
-                  key={item.name}
-                  href={item.href}
-                  className={`flex items-center px-4 py-3 rounded-xl text-base font-medium transition-colors ${
-                    isActive(item.href)
-                      ? 'text-blue-800 bg-blue-50 border-l-2 border-blue-700'
-                      : 'text-gray-700 hover:text-blue-800 hover:bg-blue-50'
-                  }`}
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  {item.name}
-                </Link>
-              ))}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {isMenuOpen && (
+        <div className="lg:hidden bg-white border-t border-blue-100 shadow-lg">
+          <div className="px-4 py-3 space-y-1">
+            {navItems.map((item) => (
+              <Link
+                key={item.name}
+                href={item.href}
+                className={`flex items-center px-4 py-3 rounded-xl text-base font-medium transition-colors ${
+                  isActive(item.href)
+                    ? 'text-blue-800 bg-blue-50 border-l-2 border-blue-700'
+                    : 'text-gray-700 hover:text-blue-800 hover:bg-blue-50'
+                }`}
+                onClick={() => setIsMenuOpen(false)}
+              >
+                {item.name}
+              </Link>
+            ))}
+          </div>
+        </div>
+      )}
     </nav>
   );
 }

@@ -17,3 +17,22 @@ export function candlesLitAt(now: number): number {
   if (now >= FOURTH_CANDLE_FROM) return 4;
   return 3;
 }
+
+const STORAGE_KEY = 'christmasGreetingSeen';
+
+/** Whether this browser session has already shown the greeting. False if storage is unavailable. */
+export function greetingSeen() {
+  try {
+    return sessionStorage.getItem(STORAGE_KEY) === 'true';
+  } catch {
+    return false;
+  }
+}
+
+export function markGreetingSeen() {
+  try {
+    sessionStorage.setItem(STORAGE_KEY, 'true');
+  } catch {
+    // Storage unavailable (private mode): the greeting still closes by itself
+  }
+}

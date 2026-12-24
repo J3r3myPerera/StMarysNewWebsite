@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
-import { candlesLitAt } from '@/lib/christmasSchedule';
+import { candlesLitAt, greetingSeen, markGreetingSeen } from '@/lib/christmasSchedule';
 
 /*
  * Christmas welcome overlay: an Advent wreath whose candles light one by one
@@ -12,10 +12,8 @@ import { candlesLitAt } from '@/lib/christmasSchedule';
  * shown once per browser session.
  */
 
-const STORAGE_KEY = 'christmasGreetingSeen';
 const DISPLAY_MS = 9400;
 const EXIT_SECONDS = 0.6;
-
 
 // Wording
 const EYEBROW = 'Our Lady of the Assumption Parish';
@@ -490,24 +488,10 @@ export default function ChristmasGreeting() {
   const text = textTimes(lit);
 
   useEffect(() => {
-    // Decide on the visitor's clock, after hydration, since the site is statically exported.
     const candles = candlesLitAt(Date.now());
-    if (candles === 0) return; // Christmas season is over
+    if (candles === 0 || greetingSeen()) return;
 
-    let seen = false;
-    try {
-      seen = sessionStorage.getItem(STORAGE_KEY) === 'true';
-    } catch {
-      // Storage unavailable (private mode) - just show the greeting.
-    }
-    if (seen) return;
-
-    try {
-      sessionStorage.setItem(STORAGE_KEY, 'true');
-    } catch {
-      // Ignore - the greeting still auto-dismisses below.
-    }
-
+    markGreetingSeen();
     setLit(candles);
     setVisible(true);
     const timer = setTimeout(() => setVisible(false), DISPLAY_MS);

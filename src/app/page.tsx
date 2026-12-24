@@ -1,15 +1,10 @@
-'use client';
-
-import { motion } from 'framer-motion';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Heart, Users, BookOpen, ChevronDown } from 'lucide-react';
-import ChristmasGreeting from '@/components/ChristmasGreeting';
-import SpecialMasses, { SPECIAL_MASSES_ID, useUpcomingMasses } from '@/components/SpecialMasses';
+import ChristmasGreeting from '@/components/ChristmasGreetingLoader';
+import SpecialMasses, { SpecialMassesLink } from '@/components/SpecialMasses';
 
 export default function Home() {
-  const hasSpecialMasses = useUpcomingMasses().length > 0;
-
   return (
     <div>
       <ChristmasGreeting />
@@ -27,19 +22,10 @@ export default function Home() {
         />
 
         <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, ease: 'easeOut' }}
-          >
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="text-amber-300 text-sm md:text-base font-semibold tracking-[0.2em] uppercase mb-4"
-            >
+          <div>
+            <p className="text-amber-300 text-sm md:text-base font-semibold tracking-[0.2em] uppercase mb-4">
               Our Lady of the Assumption Parish
-            </motion.p>
+            </p>
 
             <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight drop-shadow-lg">
               Welcome to{' '}
@@ -51,14 +37,7 @@ export default function Home() {
             </p>
 
             <div className="flex flex-col sm:flex-row flex-wrap gap-4 justify-center">
-              {hasSpecialMasses && (
-                <a
-                  href={`#${SPECIAL_MASSES_ID}`}
-                  className="bg-white text-blue-900 px-8 py-3.5 rounded-xl font-semibold text-sm tracking-wide hover:bg-amber-50 transition-all duration-200 shadow-lg hover:shadow-xl hover:-translate-y-0.5"
-                >
-                  Christmas &amp; New Year Masses
-                </a>
-              )}
+              <SpecialMassesLink />
               <Link
                 href="/mass-schedules"
                 className="bg-amber-400 text-blue-950 px-8 py-3.5 rounded-xl font-semibold text-sm tracking-wide hover:bg-amber-300 transition-all duration-200 shadow-lg hover:shadow-xl hover:-translate-y-0.5"
@@ -72,23 +51,13 @@ export default function Home() {
                 About the Church
               </Link>
             </div>
-          </motion.div>
+          </div>
         </div>
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.2, duration: 0.8 }}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/60"
-        >
+        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/60">
           <span className="text-xs tracking-widest uppercase">Scroll</span>
-          <motion.div
-            animate={{ y: [0, 6, 0] }}
-            transition={{ repeat: Infinity, duration: 1.5, ease: 'easeInOut' }}
-          >
-            <ChevronDown size={20} />
-          </motion.div>
-        </motion.div>
+          <ChevronDown size={20} className="motion-safe:animate-bounce" />
+        </div>
       </section>
 
       <SpecialMasses />
@@ -96,12 +65,7 @@ export default function Home() {
       <section className="py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-16 items-start">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-              viewport={{ once: true }}
-            >
+            <div>
               <h2 className="text-4xl md:text-5xl font-bold text-blue-900 mb-6 leading-tight">
                 Church History
               </h2>
@@ -128,7 +92,7 @@ export default function Home() {
                 Read the full church history
                 <span className="ml-2 group-hover:translate-x-1 transition-transform">→</span>
               </Link>
-            </motion.div>
+            </div>
 
             <div className="space-y-5">
               {[
@@ -136,32 +100,22 @@ export default function Home() {
                   icon: Heart,
                   title: 'Worship',
                   desc: 'Regular Mass services and special liturgical celebrations throughout the week.',
-                  delay: 0.1,
                   gradient: 'from-blue-600 to-blue-800',
                 },
                 {
                   icon: Users,
                   title: 'Our Invitation',
                   desc: 'Whether seeking a spiritual home or curious about Catholic life, we extend a warm invitation to join us.',
-                  delay: 0.2,
                   gradient: 'from-blue-700 to-blue-900',
                 },
                 {
                   icon: BookOpen,
                   title: 'Education',
                   desc: 'Weekly Sunday school in Sinhala and English with regular religious education programs for all ages.',
-                  delay: 0.3,
                   gradient: 'from-blue-800 to-blue-950',
                 },
-              ].map(({ icon: Icon, title, desc, delay, gradient }) => (
-                <motion.div
-                  key={title}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.7, delay }}
-                  viewport={{ once: true }}
-                  className="flex items-start gap-5 p-6 rounded-2xl border border-gray-100 bg-gray-50 hover:bg-white hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300"
-                >
+              ].map(({ icon: Icon, title, desc, gradient }) => (
+                <div key={title} className="flex items-start gap-5 p-6 rounded-2xl border border-gray-100 bg-gray-50 hover:bg-white hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300">
                   <div
                     className={`w-12 h-12 bg-gradient-to-br ${gradient} rounded-xl flex items-center justify-center flex-shrink-0 shadow-md`}
                   >
@@ -171,7 +125,7 @@ export default function Home() {
                     <h3 className="text-lg font-semibold text-blue-900 mb-1">{title}</h3>
                     <p className="text-gray-600 text-sm leading-relaxed">{desc}</p>
                   </div>
-                </motion.div>
+                </div>
               ))}
             </div>
           </div>
@@ -189,25 +143,13 @@ export default function Home() {
         />
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-            className="text-center mb-14"
-          >
+          <div className="text-center mb-14">
             <h2 className="text-4xl md:text-5xl font-bold text-white">
               Parish Priest Message
             </h2>
-          </motion.div>
+          </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            viewport={{ once: true }}
-            className="bg-white/10 backdrop-blur-sm rounded-3xl border border-white/20 overflow-hidden"
-          >
+          <div className="bg-white/10 backdrop-blur-sm rounded-3xl border border-white/20 overflow-hidden">
             <div className="grid md:grid-cols-2 gap-0">
               <div className="p-8 md:p-12 text-white">
                 <span className="text-8xl font-serif text-amber-400/40 leading-none block -mb-6">&ldquo;</span>
@@ -246,7 +188,7 @@ export default function Home() {
                 </div>
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
     </div>
