@@ -5,5 +5,8 @@ out/
 .env*.local
 .DS_Store
 *.tsbuildinfo
+# Written by Next.js each time it runs
+next-env.d.ts
+AGENTS.md
 # Photo originals waiting to be added to the gallery. The site only uses the copies in public/events/
 img/events/

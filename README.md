@@ -25,7 +25,7 @@ A modern, responsive website for St. Mary's Church Maharagama built with Next.js
 
 ## Tech Stack
 
-- **Framework**: Next.js 15 (App Router)
+- **Framework**: Next.js 16 (App Router)
 - **Language**: TypeScript
 - **Styling**: Tailwind CSS
 - **Animations**: CSS, with Framer Motion for the Christmas greeting only
@@ -186,6 +186,10 @@ For questions about the website or church information:
 - **YouTube**: [St. Mary's Church Maharagama](https://youtube.com/@st.maryschurchmaharagama)
 
 ## Recent Updates
+
+### December 2026: Next.js 16
+- **Next.js 16.5.3 and React 19.3**, clearing the last known security warnings. The pages look and read the same
+- **Supported browsers**: Safari 16.4, Chrome 111, Edge 111, Firefox 111 and newer
 
 ### December 2026: Code Cleanup and Less Animation
 - **Text shows straight away**: pages no longer fade in while scrolling
