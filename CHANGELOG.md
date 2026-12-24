@@ -8,6 +8,31 @@ all changes were authored by Dinuka Perera and merged by Jeremy Perera.
 
 ---
 
+## 2026-12-24 - Next.js 16 Upgrade (Dinuka Perera)
+
+### Changed
+
+- **Next.js 15.5.31 to 16.5.3**, with React 19.3.1 and matching type and lint packages. The pages look and
+  read the same
+- **Supported browsers** are now Safari 16.4, Chrome 111, Edge 111, Firefox 111 and newer
+- **`npm run lint`** runs ESLint directly, because Next.js 16 removed `next lint`. `eslint.config.mjs` uses
+  the new config format and turns off one new rule that flags the Christmas greeting and Mass list
+- **`next.config.ts`** allows image quality 100 as well as the new default of 75, so the full-quality photo on the
+  home page is unchanged
+- **`src/app/layout.tsx`** keeps new pages opening at the top straight away, instead of scrolling up
+- **`tsconfig.json`** has the two settings Next.js 16 requires
+- **`.gitignore`** now covers `next-env.d.ts` and `AGENTS.md`, which Next.js writes itself when it runs
+
+### Removed
+
+- The `@eslint/eslintrc` package, which the new lint config no longer needs
+
+### Security
+
+- `npm audit` now reports no known vulnerabilities, down from three
+
+---
+
 ## 2026-12-23 - Code Cleanup and Less Animation (Dinuka Perera)
 
 ### Added
