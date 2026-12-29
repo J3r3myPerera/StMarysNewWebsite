@@ -8,6 +8,22 @@ all changes were authored by Dinuka Perera and merged by Jeremy Perera.
 
 ---
 
+## 2026-12-29 - Christmas Eve Mass 2026 Album (Dinuka Perera)
+
+### Added
+
+- **Christmas Eve Mass 2026 album**: 68 photos from the night Mass of 24 December 2026, first in the Events
+  Gallery (`src/data/albums.json`) with its own page at `/events/christmas-eve-mass-2026`
+- **`public/events/christmasEveMass_2026/`**: the photos, resized to 1200px wide and compressed from 151 MB to
+  12 MB, every file under 300 KB. They run in the order they were taken, because two cameras were used and
+  their file names do not sort that way
+
+### Changed
+
+- **`README.md`**: album list, photo folders and recent updates include the new album
+
+---
+
 ## 2026-12-23 - Code Cleanup and Less Animation (Dinuka Perera)
 
 ### Added
