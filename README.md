@@ -58,7 +58,7 @@ A modern, responsive website for St. Mary's Church Maharagama built with Next.js
    - Community Engagement, Pastoral Care, Easy Communication highlight cards
 
 5. **Events Gallery Page** (`/events`):
-   - Ten event albums: United In Christmas Get-together 2026 (89 photos, listed first), Christmas Carol Service 2026 (29 photos and a choir video that plays inline at 720p), 25 Years Jubilee Celebration of Fr Sanjeewa (77 photos), Church Feast 2026 - Procession (61 photos), Church Feast Holy Mass 2026 (67 photos), Church Feast Vespers 2026 (86 photos), May Feast Procession 2026 (127 photos), May Feast Mass 2026 (71 photos), Good Friday 2026 (35 photos), and Holy Saturday 2026 (82 photos)
+   - Eleven event albums: Christmas Eve Mass 2026 (68 photos, listed first), United In Christmas Get-together 2026 (89 photos), Christmas Carol Service 2026 (29 photos and a choir video that plays inline at 720p), 25 Years Jubilee Celebration of Fr Sanjeewa (77 photos), Church Feast 2026 - Procession (61 photos), Church Feast Holy Mass 2026 (67 photos), Church Feast Vespers 2026 (86 photos), May Feast Procession 2026 (127 photos), May Feast Mass 2026 (71 photos), Good Friday 2026 (35 photos), and Holy Saturday 2026 (82 photos)
    - Each album shows a cover photo, date, title, and photo count
    - Each album opens on its own page (`/events/<album>`, for example `/events/good-friday-2026`) with a grid of lazy-loaded thumbnails
    - Clicking any photo opens a full-screen viewer with previous/next buttons, keyboard arrow keys, and swipe support
@@ -146,7 +146,7 @@ The website uses a deep navy/blue primary palette (`blue-800` to `blue-950`) wit
 - **Priest Photo**: `priest-message.jpg`, home and about pages
 - **Link Preview Photo**: `public/og-image.jpg` (1200x630), used when a page other than an album is shared
 - **Event Videos**: `public/events/christmasCarolService_2026/` (video and poster image), used on the Events Gallery page. Encode videos to 720p H.264 MP4 with `-movflags +faststart` and keep each file under 50 MB
-- **Event Photos**: `public/events/unitedInChristmasGetTogether_2026/`, `public/events/christmasCarolService_2026/`, `public/events/FrSanjeewaMendisJubileeCelebration/`, `public/events/churchFeastProcession_2026/`, `public/events/churchFeast_2026/`, `public/events/churchFeastVespers/`, `public/events/mayFeastProcession_2026/`, `public/events/mayFeastMass_2026/`, `public/events/goodFriday_2026/`, and `public/events/holySaturday_2026/`, used on the Events Gallery page
+- **Event Photos**: `public/events/christmasEveMass_2026/`, `public/events/unitedInChristmasGetTogether_2026/`, `public/events/christmasCarolService_2026/`, `public/events/FrSanjeewaMendisJubileeCelebration/`, `public/events/churchFeastProcession_2026/`, `public/events/churchFeast_2026/`, `public/events/churchFeastVespers/`, `public/events/mayFeastProcession_2026/`, `public/events/mayFeastMass_2026/`, `public/events/goodFriday_2026/`, and `public/events/holySaturday_2026/`, used on the Events Gallery page
 
 ### Adding New Events
 To add a new event to the gallery:
@@ -167,7 +167,7 @@ The album page, sitemap entry and link preview are created automatically. The pa
 - **Mass Schedules**: Christmas and New Year Masses, weekday, weekend (with language), special services, and important info
 - **Contact**: Phone, address, office hours, Facebook, YouTube, and Google Maps
 - **Christmas Greeting**: Advent wreath welcome overlay on the home page with "Wishing you a Blessed Christmas" and Isaiah 9:2
-- **Events Gallery**: United In Christmas Get-together 2026 (89 photos), Christmas Carol Service 2026 (29 photos and a video), 25 Years Jubilee Celebration of Fr Sanjeewa (77 photos), Church Feast 2026 - Procession (61 photos), Church Feast Holy Mass 2026 (67 photos), Church Feast Vespers 2026 (86 photos), May Feast Procession 2026 (127 photos), May Feast Mass 2026 (71 photos), Good Friday 2026 (35 photos), Holy Saturday 2026 (82 photos)
+- **Events Gallery**: Christmas Eve Mass 2026 (68 photos), United In Christmas Get-together 2026 (89 photos), Christmas Carol Service 2026 (29 photos and a video), 25 Years Jubilee Celebration of Fr Sanjeewa (77 photos), Church Feast 2026 - Procession (61 photos), Church Feast Holy Mass 2026 (67 photos), Church Feast Vespers 2026 (86 photos), May Feast Procession 2026 (127 photos), May Feast Mass 2026 (71 photos), Good Friday 2026 (35 photos), Holy Saturday 2026 (82 photos)
 
 ## Deployment
 
@@ -186,6 +186,11 @@ For questions about the website or church information:
 - **YouTube**: [St. Mary's Church Maharagama](https://youtube.com/@st.maryschurchmaharagama)
 
 ## Recent Updates
+
+### December 2026: Christmas Eve Mass 2026 Album
+- **Christmas Eve Mass 2026** album: 68 photos from the 24 December 2026 night Mass added to the Events Gallery, listed first as the most recent album
+- Photos run in the order they were taken, from the carols before Mass to the choir and crib afterwards
+- Photos compressed from 151 MB to 12 MB, every file under 300 KB
 
 ### December 2026: Code Cleanup and Less Animation
 - **Text shows straight away**: pages no longer fade in while scrolling
