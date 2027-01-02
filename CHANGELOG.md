@@ -8,6 +8,16 @@ all changes were authored by Dinuka Perera and merged by Jeremy Perera.
 
 ---
 
+## 2027-01-02 - Copyright Year Updated to 2027 (Dinuka Perera)
+
+### Changed
+
+- **Footer copyright year** is now 2027 (`src/components/Footer.tsx`). The footer is shared, so the change
+  shows on every page
+- **`LICENSE` and `README.md`**: the copyright line now reads 2026-2027, which keeps the original year
+
+---
+
 ## 2026-12-29 - Christmas Eve Mass 2026 Album (Dinuka Perera)
 
 ### Added
