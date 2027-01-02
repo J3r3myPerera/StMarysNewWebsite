@@ -78,6 +78,7 @@ A modern, responsive website for St. Mary's Church Maharagama built with Next.js
    - 4-column: Brand (logo + social icons) / Quick Links / Weekend Masses quick-reference / Contact
    - Amber gradient accent bar at top
    - Amber dot bullets on quick links; amber-coloured mass times
+   - Copyright line with the current year, updated by hand each January in `src/components/Footer.tsx`
 
 ## Getting Started
 
@@ -186,6 +187,9 @@ For questions about the website or church information:
 - **YouTube**: [St. Mary's Church Maharagama](https://youtube.com/@st.maryschurchmaharagama)
 
 ## Recent Updates
+
+### January 2027: Copyright Year
+- **Footer copyright year** updated to 2027 on every page (`src/components/Footer.tsx`)
 
 ### December 2026: Christmas Eve Mass 2026 Album
 - **Christmas Eve Mass 2026** album: 68 photos from the 24 December 2026 night Mass added to the Events Gallery, listed first as the most recent album
@@ -347,7 +351,7 @@ A full, dated history of every change is kept in [CHANGELOG.md](./CHANGELOG.md).
 
 ## License
 
-Copyright (c) 2026 Dinuka Perera & St. Mary's Church Maharagama. All rights reserved.
+Copyright (c) 2026-2027 Dinuka Perera & St. Mary's Church Maharagama. All rights reserved.
 
 Viewing the source code is permitted for personal reference only. Copying, redistribution, commercial use, or creation of derivative works is strictly prohibited. See the [LICENSE](./LICENSE) file for full terms.
 
